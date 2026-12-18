@@ -314,7 +314,7 @@
     const filterIcons = {'Barchasi':'layout-grid','Ekonom':'leaf','Komfort':'armchair','Biznes':'briefcase','SUV / Krossover':'car-front','Premium':'crown'};
     let activeFilter = 'Barchasi';
     let selectedCar = cars[0];
-    let supabaseClient=null,customerSession=null,accountMode='login',accountConfigReady=false,resumeBookingAfterAuth=false;
+    let supabaseClient=null,customerSession=null,accountMode='login',accountConfigReady=false,accountConfigLoading=false,accountConfigError='',accountInitPromise=null,resumeBookingAfterAuth=false;
     const $ = (s, root=document) => root.querySelector(s);
     const $$ = (s, root=document) => [...root.querySelectorAll(s)];
     const adminRoute=location.pathname.replace(/\/+$/,'').endsWith('/admin');
@@ -324,6 +324,7 @@
     const esc = value => String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
     const translations = {
       'Katalog':['Каталог','Cars'], 'Qanday ishlaydi':['Как это работает','How it works'], 'Shartlar':['Условия','Terms'], 'Aloqa':['Контакты','Contact'],
+      'Akkaunt xizmati ulanmoqda...':['Подключаем аккаунт...','Connecting to accounts...'], 'Supabase URL yoki Publishable key Vercel’da topilmadi.':['В Vercel не найдены Supabase URL или Publishable key.','Supabase URL or publishable key is missing in Vercel.'], 'Supabase JavaScript kutubxonasi yuklanmadi. Sahifani yangilang.':['Не загрузилась библиотека Supabase JavaScript. Обновите страницу.','The Supabase JavaScript library did not load. Refresh the page.'], 'Akkaunt xizmati ulanmayapti:':['Не удалось подключить аккаунт:','Could not connect to accounts:'],
       'Akkauntga kirish':['Войти в аккаунт','Sign in'], 'Hisobim':['Мой аккаунт','My account'], 'RentCar House akkaunti':['Аккаунт RentCar House','RentCar House account'], 'Akkaunt yaratish':['Создать аккаунт','Create account'], 'Saytda bron qilish uchun akkauntga kiring yoki yangisini yarating.':['Войдите или создайте аккаунт, чтобы забронировать на сайте.','Sign in or create an account to book on the website.'], 'Email va parol bilan akkaunt yarating.':['Создайте аккаунт с email и паролем.','Create an account with email and password.'], 'Yangi parolni kiriting.':['Введите новый пароль.','Enter a new password.'], 'Akkauntingiz bormi?':['Уже есть аккаунт?','Already have an account?'], 'Email manzilingiz':['Ваш email','Your email'], 'Parol':['Пароль','Password'], 'Kamida 8 ta belgi':['Не менее 8 символов','At least 8 characters'], 'Kirish':['Войти','Sign in'], 'Ro\'yxatdan o\'tish':['Зарегистрироваться','Create account'], 'Akkauntingiz yo‘qmi?':['Нет аккаунта?','New here?'], 'Akkauntdan chiqish':['Выйти из аккаунта','Sign out'], 'Akkaunt emaili':['Email аккаунта','Account email'], 'Saytdagi onlayn bronlar shu akkaunt bilan himoyalanadi.':['Онлайн-бронирование доступно после входа в аккаунт.','Online bookings are protected by your account.'], 'Akkauntsiz bron uchun Telegramga yozing':['Чтобы забронировать без аккаунта, напишите в Telegram','Message us on Telegram to book without an account'], 'Parolni unutdingizmi?':['Забыли пароль?','Forgot password?'], 'Yangi parol':['Новый пароль','New password'], 'Parolni yangilash':['Обновить пароль','Update password'],
       'Onlayn bron uchun avval akkauntga kiring.':['Чтобы бронировать онлайн, сначала войдите в аккаунт.','Sign in first to book online.'], 'Email yoki parol noto\'g\'ri.':['Неверный email или пароль.','Email or password is incorrect.'], 'Emailingizga tasdiqlash havolasi yuborildi.':['Ссылка для подтверждения отправлена на вашу почту.','A confirmation link was sent to your email.'], 'Akkaunt yaratildi.':['Аккаунт создан.','Account created.'], 'Akkauntga kirdingiz.':['Вы вошли в аккаунт.','You are signed in.'], 'Akkauntdan chiqdingiz.':['Вы вышли из аккаунта.','You have signed out.'], 'Akkauntdan chiqishda xatolik yuz berdi.':['Не удалось выйти из аккаунта.','Could not sign out.'], 'Parolni tiklash havolasi emailingizga yuborildi.':['Ссылка для сброса пароля отправлена на вашу почту.','A password reset link was sent to your email.'], 'Yangi parol saqlandi.':['Новый пароль сохранён.','New password saved.'], 'Email manzilini kiriting.':['Введите email.','Enter your email.'], 'Email manzilini tekshirib qayta urinib ko‘ring.':['Проверьте email и попробуйте снова.','Check your email and try again.'], 'Parol kamida 8 ta belgidan iborat bo‘lsin.':['Пароль должен быть не короче 8 символов.','Password must be at least 8 characters.'], 'Email yoki parolni tekshirib qayta urinib ko‘ring.':['Проверьте email и пароль и попробуйте снова.','Check your email and password, then try again.'], 'Akkaunt xizmati hali sozlanmagan.':['Сервис аккаунтов ещё не настроен.','Account service is not configured yet.'], 'Akkaunt sessiyasi tugagan. Qayta kiring.':['Сеанс аккаунта завершён. Войдите снова.','Your account session expired. Please sign in again.'], 'Akkauntni tekshirish xizmati hozircha ishlamayapti.':['Сервис проверки аккаунта временно недоступен.','Account verification is temporarily unavailable.'], 'Akkaunt ma’lumotlarini tekshirib bo‘lmadi.':['Не удалось проверить данные аккаунта.','Could not verify account details.'], 'Parollar mos kelmadi.':['Пароли не совпадают.','Passwords do not match.'], 'Sessiya tugadi. Qayta kiring.':['Сеанс завершён. Войдите снова.','Your session expired. Please sign in again.'],
       'Tilni tanlash':['Выбрать язык','Choose language'], 'Asosiy navigatsiya':['Главная навигация','Main navigation'], 'Avtomobil tanlash aylanasi':['Круговой выбор автомобиля','Circular car selector'], 'Avtomobil toifasini filtrlash':['Фильтр автомобилей по категории','Filter cars by category'], 'Yopish':['Закрыть','Close'],
@@ -449,7 +450,7 @@
     function openAccountModal(mode=customerSession?'signedin':'login'){
       setAccountMode(mode==='recover'?'recover':customerSession?'signedin':mode);setAccountStatus('');
       $('#account-modal').classList.remove('hidden');$('#account-modal').classList.add('flex');document.body.classList.add('overflow-hidden');
-      if(!accountConfigReady)setAccountStatus('Akkaunt xizmati hali sozlanmagan.');
+      if(!accountConfigReady){if(!accountConfigLoading)initCustomerAuth();setAccountStatus(accountConfigLoading?'Akkaunt xizmati ulanmoqda...':accountConfigError||'Akkaunt xizmati ulanmoqda...',accountConfigError?'error':'info');}
       else if(mode==='recover')$('#account-new-password').focus();
       else if(!customerSession)$('#account-email').focus();
       if(window.lucide)lucide.createIcons();
@@ -459,20 +460,47 @@
       const keepLocked=!$('#booking-modal').classList.contains('hidden')||!$('#admin-panel').classList.contains('hidden');
       document.body.classList.toggle('overflow-hidden',keepLocked);
     }
-    async function initCustomerAuth(){
-      try{
-        const response=await fetch('/api/public-config',{cache:'no-store'});if(!response.ok)return;
-        const config=await response.json();if(!config.supabaseUrl||!config.supabaseKey||!window.supabase?.createClient)return;
-        supabaseClient=window.supabase.createClient(config.supabaseUrl,config.supabaseKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
-        accountConfigReady=true;
-        const {data}=await supabaseClient.auth.getSession();customerSession=data.session||null;setAccountMode(customerSession?'signedin':'login');
-        supabaseClient.auth.onAuthStateChange((event,session)=>{
-          customerSession=session||null;
-          if(event==='PASSWORD_RECOVERY'){openAccountModal('recover');setAccountStatus('Yangi parolni kiriting.');return;}
-          if(event==='SIGNED_OUT')accountMode='login';
-          setAccountMode(customerSession?'signedin':accountMode==='recover'?'login':accountMode);
-        });
-      }catch{accountConfigReady=false;}
+    function loadSupabaseSdk(){
+      if(window.supabase?.createClient)return Promise.resolve();
+      return new Promise((resolve,reject)=>{
+        const script=document.createElement('script');script.src='https://unpkg.com/@supabase/supabase-js@2';
+        script.onload=()=>window.supabase?.createClient?resolve():reject(new Error('Supabase JavaScript kutubxonasi yuklanmadi. Sahifani yangilang.'));
+        script.onerror=()=>reject(new Error('Supabase JavaScript kutubxonasi yuklanmadi. Sahifani yangilang.'));
+        document.head.appendChild(script);
+      });
+    }
+    function initCustomerAuth(){
+      if(accountInitPromise)return accountInitPromise;
+      accountConfigLoading=true;accountConfigError='';
+      accountInitPromise=(async()=>{
+        try{
+          const response=await fetch('/api/public-config',{cache:'no-store'});if(!response.ok)throw new Error(`public-config HTTP ${response.status}`);
+          const config=await response.json();if(!config.supabaseUrl||!config.supabaseKey)throw new Error('Supabase URL yoki Publishable key Vercel’da topilmadi.');
+          if(!window.supabase?.createClient)await loadSupabaseSdk();
+          supabaseClient=window.supabase.createClient(config.supabaseUrl,config.supabaseKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+          const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;customerSession=data.session||null;
+          supabaseClient.auth.onAuthStateChange((event,session)=>{
+            customerSession=session||null;
+            if(event==='PASSWORD_RECOVERY'){openAccountModal('recover');setAccountStatus('Yangi parolni kiriting.');return;}
+            if(event==='SIGNED_OUT')accountMode='login';
+            setAccountMode(customerSession?'signedin':accountMode==='recover'?'login':accountMode);
+          });
+          setAccountMode(customerSession?'signedin':'login');accountConfigReady=true;
+        }catch(error){
+          supabaseClient=null;customerSession=null;accountConfigReady=false;
+          const message=String(error?.message||'').trim();accountConfigError=/^Supabase (URL|JavaScript)/i.test(message)?message:`Akkaunt xizmati ulanmayapti: ${message||'noma’lum xato'}`;
+        }finally{
+          accountConfigLoading=false;
+          if(!accountConfigReady)accountInitPromise=null;
+          const modal=$('#account-modal');
+          if(modal&&!modal.classList.contains('hidden')){
+            const loadingMessages=['Akkaunt xizmati ulanmoqda...',...translations['Akkaunt xizmati ulanmoqda...']];
+            if(accountConfigReady&&loadingMessages.includes($('#account-status').textContent))setAccountStatus('');
+            else if(!accountConfigReady&&accountConfigError)setAccountStatus(accountConfigError,'error');
+          }
+        }
+      })();
+      return accountInitPromise;
     }
     function completeAccountSignIn(message){
       setAccountMode('signedin');setAccountStatus(message,'success');
@@ -602,14 +630,14 @@
     $('#account-mode-toggle').addEventListener('click',()=>{setAccountMode(accountMode==='signup'?'login':'signup');setAccountStatus('');});
     $('#account-signout').addEventListener('click',async()=>{if(!supabaseClient)return;const {error}=await supabaseClient.auth.signOut();if(error){setAccountStatus('Akkauntdan chiqishda xatolik yuz berdi.','error');return;}customerSession=null;setAccountMode('login');setAccountStatus('Akkauntdan chiqdingiz.','success');});
     $('#account-forgot').addEventListener('click',async()=>{
-      const email=$('#account-email').value.trim();if(!email){setAccountStatus('Email manzilini kiriting.','error');return;}if(!supabaseClient){setAccountStatus('Akkaunt xizmati hali sozlanmagan.','error');return;}
+      const email=$('#account-email').value.trim();if(!email){setAccountStatus('Email manzilini kiriting.','error');return;}if(!supabaseClient){setAccountStatus('Akkaunt xizmati ulanmoqda...');await initCustomerAuth();if(!supabaseClient){setAccountStatus(accountConfigError||'Akkaunt xizmati hali sozlanmagan.','error');return;}}
       const button=$('#account-forgot');button.disabled=true;
       try{const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});if(error)throw error;setAccountStatus('Parolni tiklash havolasi emailingizga yuborildi.','success');}
       catch(error){setAccountStatus(accountErrorMessage(error,'recover'),'error');}finally{button.disabled=false;}
     });
     $('#account-form').addEventListener('submit',async event=>{
       event.preventDefault();if(!event.currentTarget.reportValidity())return;
-      if(!supabaseClient){setAccountStatus('Akkaunt xizmati hali sozlanmagan.','error');return;}
+      if(!supabaseClient){setAccountStatus('Akkaunt xizmati ulanmoqda...');await initCustomerAuth();if(!supabaseClient){setAccountStatus(accountConfigError||'Akkaunt xizmati hali sozlanmagan.','error');return;}}
       const submit=$('#account-submit'),email=$('#account-email').value.trim(),password=$('#account-password').value;
       submit.disabled=true;setAccountStatus('');
       try{
