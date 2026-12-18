@@ -9,6 +9,7 @@ Mijozlar email va parol bilan akkaunt ochadi. Saytdagi bron uchun tizimga kirish
 3. Project Settings’dan `Project URL`, `Secret key` (`sb_secret_...`) va `Publishable key` (`sb_publishable_...`) ni oling. Eski loyiha bo‘lsa, `anon` public key ham ishlaydi.
 4. Authentication → URL Configuration ichida Site URL’ni `https://rentcarhouse.vercel.app` qiling va Redirect URLs ro‘yxatiga `https://rentcarhouse.vercel.app` qo‘shing.
 5. Authentication → Sign In / Providers’da Email provider yoqilganini tekshiring. Email tasdiqlash yoqilgan bo‘lsa, mijoz tasdiqlash havolasini bosgandan keyin akkauntga kira oladi.
+6. Ommaviy ro‘yxatdan o‘tish va parol tiklash xatlari uchun Authentication → Emails/SMTP Settings’da Custom SMTP’ni sozlang. Gmail uchun 2-Step Verification yoqib, Google App Password yarating. SMTP host `smtp.gmail.com`, port `465` (SSL) yoki `587` (TLS), username va sender email — Gmail manzilingiz, password — App Password, sender name — `RentCar House`. Oddiy Gmail parolini ishlatmang va App Password’ni chatga yoki GitHub’ga joylamang. Supabase’ning standart email yuborishi faqat loyiha a’zolari manzillariga cheklangan.
 
 `Secret key` faqat server uchun. `Publishable key` (yoki eski `anon` key) brauzerda ishlatiladi; u bilan bron jadvaliga to‘g‘ridan-to‘g‘ri kirish berilmagan. Bron API mijozning Supabase Auth sessiyasini serverda tekshiradi va ma’lumotni server secret key bilan yozadi.
 
