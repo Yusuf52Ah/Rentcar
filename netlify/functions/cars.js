@@ -1,11 +1,11 @@
 'use strict';
 
+const { publicCars } = require('../../lib/cars.cjs');
+
 exports.handler = async event => {
   if (event.httpMethod !== 'GET') return json(405, { error: 'Method not allowed.' });
-  return json(200, {
-    supabaseUrl: process.env.SUPABASE_URL || '',
-    supabaseKey: process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || ''
-  });
+  try { return json(200, await publicCars()); }
+  catch (error) { return json(error.status || 500, { error: error.status ? error.message : 'Avtoparkni yuklab bo‘lmadi.' }); }
 };
 
 function json(statusCode, body) {
