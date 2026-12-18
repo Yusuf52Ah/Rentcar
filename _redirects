@@ -1,5 +1,6 @@
 /api/admin-auth /.netlify/functions/admin-auth 200
 /api/bookings /.netlify/functions/bookings 200
+/api/public-config /.netlify/functions/public-config 200
 /api/admin-bookings /.netlify/functions/admin-bookings 200
 /admin /index.html 200
 /admin/ /index.html 200
