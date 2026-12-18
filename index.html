@@ -108,12 +108,12 @@
     .orbit-choice { position:absolute; z-index:3; display:grid; width:64px; height:64px; place-items:center; overflow:hidden; transform:translate(-50%,-50%); border:3px solid #fff; border-radius:50%; background:#fff; box-shadow:0 8px 24px rgba(0,0,0,.16); transition:scale .25s,border-color .25s,box-shadow .25s; }
     .orbit-choice:hover,.orbit-choice.active { scale:1.12; border-color:#e11d3f; box-shadow:0 10px 26px rgba(225,29,63,.25); }
     .orbit-choice img { width:100%; height:100%; object-fit:cover; }
-    .orbit-choice span { position:absolute; inset:auto 0 0; padding:2px 1px; background:rgba(0,0,0,.64); color:#fff; font-size:8px; font-weight:700; text-align:center; animation:orbit-spin-reverse 52s linear infinite; }
+    .orbit-choice span { position:absolute; inset:auto 0 0; padding:2px 1px; background:rgba(0,0,0,.64); color:#fff; font-size:8px; font-weight:700; text-align:center; transform-origin:center; animation:orbit-spin-reverse 52s linear infinite; }
     .hero-car-frame { position:absolute; z-index:2; left:50%; top:50%; width:78%; height:55%; transform:translate(-50%,-50%); overflow:hidden; border:7px solid #fff; border-radius:24px; background:#ececef; box-shadow:0 26px 70px rgba(25,25,25,.2); }
     .hero-car-frame:after { content:""; position:absolute; inset:55% 0 0; background:linear-gradient(0deg,rgba(0,0,0,.35),transparent); pointer-events:none; }
     .hero-car-frame img { width:100%; height:100%; object-fit:cover; transition:opacity .18s,transform .5s; }
     .hero-car-frame img.changing { opacity:.1; transform:scale(.94) rotateY(24deg); }
-    .wheel-price { position:absolute; z-index:4; right:7%; bottom:4%; border:1px solid rgba(255,255,255,.65); border-radius:15px; background:rgba(255,255,255,.88); padding:10px 15px; box-shadow:0 10px 35px rgba(0,0,0,.1); backdrop-filter:blur(12px); }
+    .wheel-price { position:absolute; z-index:4; right:7%; bottom:4%; border:1px solid rgba(255,255,255,.65); border-radius:15px; background:rgba(255,255,255,.88); padding:10px 15px; box-shadow:0 10px 35px rgba(0,0,0,.1); backdrop-filter:blur(12px); animation:none!important; transform:none!important; }
     @keyframes orbit-spin { to { transform:rotate(360deg); } }
     @keyframes orbit-spin-reverse { to { transform:rotate(-360deg); } }
     @keyframes clock-hand { to { transform:rotate(360deg); } }
@@ -525,6 +525,7 @@
       $('#hero-car-image').classList.add('changing');
       const image=$('#hero-car-image');image.onload=()=>image.classList.remove('changing');image.src=selectedCar.image;image.alt=selectedCar.name;
       $('#orbit-choices').innerHTML=available.map((car,index)=>{const angle=(-90+index*(360/available.length))*Math.PI/180,x=50+42*Math.cos(angle),y=50+42*Math.sin(angle);return `<button type="button" title="${esc(car.name)}" aria-label="${esc(car.name)} tanlash" class="orbit-choice ${car.id===selectedCar.id?'active':''}" data-orbit-id="${esc(car.id)}" style="left:${x}%;top:${y}%"><img src="${esc(car.image)}" alt=""/><span>${esc(car.name.split(' ').slice(-1)[0])}</span></button>`;}).join('');
+      const orbitChoices=$('#orbit-choices'),orbitLabels=$$('.orbit-choice span',orbitChoices);orbitChoices.style.animation='none';orbitLabels.forEach(label=>label.style.animation='none');void orbitChoices.offsetWidth;orbitChoices.style.animation='';orbitLabels.forEach(label=>label.style.animation='');
       $('#wheel-index').textContent=`${String(selectedIndex+1).padStart(2,'0')} — ${String(available.length).padStart(2,'0')}`;
       $$('#orbit-choices [data-orbit-id]').forEach(button=>button.addEventListener('click',()=>{selectedCar=available.find(car=>car.id===button.dataset.orbitId);renderOrbit();}));
       applyLanguage(currentLanguage);
