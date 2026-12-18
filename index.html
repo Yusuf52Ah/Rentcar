@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f7f8" />
+  <meta name="description" content="RentCar House — Toshkentda ishonchli avtomobil ijarasi. Avtomobilni tanlang va bir necha daqiqada band qiling." />
+  <title>RentCar House — Toshkentda avtomobil ijarasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { ink: '#0a0a0a', panel: '#121212', gold: '#f59e0b' }, fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { color-scheme: light; --brand:#e11d3f; --ink:#171717; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 74px; scroll-snap-type:y proximity; }
+    body { margin:0; background:#f7f7f8; color:#171717; font-family:'DM Sans',sans-serif; }
+    h1,h2,h3,.brand { font-family:'Manrope',sans-serif; }
+    .brand img,#admin-panel .sticky img { object-position:center 55%; }
+    ::selection { background:#e11d3f; color:#fff; }
+    .glass { background:rgba(255,255,255,.82); border:1px solid rgba(20,20,20,.1); backdrop-filter:blur(18px); box-shadow:0 16px 44px rgba(20,20,20,.06); }
+    .hero-bg { background:radial-gradient(ellipse at 76% 46%,rgba(225,29,63,.1),transparent 34%),linear-gradient(135deg,#fff 0%,#f5f5f6 58%,#fff 100%); }
+    .grid-bg { background-image:radial-gradient(rgba(30,30,30,.08) 1px,transparent 1px); background-size:22px 22px; }
+    .car-card { transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease; }
+    .car-card:hover { transform:translateY(-6px); border-color:rgba(225,29,63,.35); box-shadow:0 24px 60px rgba(0,0,0,.1); }
+    .car-card img { transition:transform .6s ease; }
+    .car-card:hover img { transform:scale(1.045); }
+    .filter-btn { transition:all .2s ease; }
+    .filter-btn.active { background:#e11d3f; color:#fff; border-color:#e11d3f; }
+    .reel-track { scrollbar-width:none; }
+    .reel-track::-webkit-scrollbar { display:none; }
+    .reveal { opacity:0; transform:translateY(20px); transition:opacity .65s ease,transform .65s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .faq-content { display:grid; grid-template-rows:0fr; transition:grid-template-rows .25s ease; }
+    .faq-item.open .faq-content { grid-template-rows:1fr; }
+    .faq-content > div { overflow:hidden; }
+    .faq-item.open .faq-chevron { transform:rotate(180deg); }
+    .faq-chevron { transition:transform .2s ease; }
+    input,select { color-scheme:light; }
+    .modal-scroll { scrollbar-width:thin; scrollbar-color:#3f3f46 transparent; }
+    header { background:rgba(255,255,255,.86)!important; border-color:rgba(0,0,0,.08)!important; color:#171717; }
+    #mobile-menu { background:#fff!important; }
+    #how,#conditions { background:#f0f0f2!important; border-color:rgba(0,0,0,.08)!important; }
+    footer { background:#fff; }
+    [class*="text-amber-"] { color:#e11d3f!important; }
+    [class*="hover:text-amber-"]:hover { color:#be123c!important; }
+    [class*="hover:bg-amber-"]:hover { background:#be123c!important; }
+    [class*="focus:border-amber-"]:focus { border-color:#e11d3f!important; }
+    [class*="bg-amber-500"] { background-color:#e11d3f!important; }
+    [class*="border-amber-"] { border-color:rgba(225,29,63,.2)!important; }
+    [class*="border-white/"] { border-color:rgba(20,20,20,.1)!important; }
+    [class*="text-zinc-"] { color:#666!important; }
+    [class*="bg-white/10"] { background:rgba(20,20,20,.06)!important; }
+    [class*="bg-[#101010]"] { background:#f0f0f2!important; }
+    [class*="bg-[#151515]"] { background:#e8e8eb!important; }
+    [class*="bg-[#111]"] { background:#fff!important; }
+    header [class*="text-white"] { color:#171717!important; }
+    #menu-toggle { color:#171717!important; }
+    #car-grid .book-car { color:#171717!important; }
+    #car-grid .book-car:hover { color:#fff!important; }
+    #booking-modal input,#booking-modal select { color:#171717!important; }
+    #quick-booking input[type="date"],#quick-booking select { color:#171717!important; color-scheme:light; }
+    #quick-booking input[type="date"]::-webkit-datetime-edit,
+    #quick-booking input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+    #quick-booking input[type="date"]::-webkit-datetime-edit-text,
+    #quick-booking input[type="date"]::-webkit-datetime-edit-day-field,
+    #quick-booking input[type="date"]::-webkit-datetime-edit-month-field,
+    #quick-booking input[type="date"]::-webkit-datetime-edit-year-field { color:#171717!important; opacity:1; }
+    #quick-booking input[type="date"]::-webkit-calendar-picker-indicator { opacity:.72; }
+    #booking-modal .text-white { color:#fff!important; }
+    #booking-modal input,#booking-modal select { color:#171717!important; color-scheme:light; background:#f7f7f8!important; border-color:rgba(20,20,20,.12)!important; }
+    #booking-modal input::placeholder { color:#71717a!important; opacity:1; }
+    #booking-modal input:-webkit-autofill { -webkit-text-fill-color:#171717!important; box-shadow:0 0 0 1000px #f7f7f8 inset; }
+    #booking-modal input[type="date"]::-webkit-datetime-edit,
+    #booking-modal input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+    #booking-modal input[type="date"]::-webkit-datetime-edit-text,
+    #booking-modal input[type="date"]::-webkit-datetime-edit-day-field,
+    #booking-modal input[type="date"]::-webkit-datetime-edit-month-field,
+    #booking-modal input[type="date"]::-webkit-datetime-edit-year-field { color:#171717!important; opacity:1; }
+    #booking-modal input[type="date"]::-webkit-calendar-picker-indicator { opacity:.72; }
+    #booking-modal #modal-close { background:#f5f5f6!important; color:#171717!important; }
+    #booking-modal #modal-title,#booking-modal #modal-car-meta { color:#fff!important; }
+    #booking-modal #modal-car-category { color:#fff!important; border-color:rgba(255,255,255,.3)!important; }
+    #contacts a[href*="maps.google"] { color:#fff; }
+    .reel-track span { color:#fff; }
+    #wheel-index { color:#858585; }
+    [class*="bg-[#0d0d0d]"] { background:#fff!important; }
+    [class*="text-emerald-400"] { color:#14804a!important; }
+    [class*="bg-rose-600"] { background:#e11d3f!important; }
+    [class*="hover:bg-rose-700"]:hover { background:#be123c!important; }
+    .text-emerald-400 { color:#14804a!important; }
+    main > section { scroll-snap-align:start; scroll-margin-top:74px; }
+    .hero-bg { min-height:100svh!important; padding-top:74px; overflow:hidden; }
+    .hero-layout { min-height:calc(100svh - 74px); align-content:center; row-gap:0; }
+    .hero-copy h1 { color:#171717; }
+    .hero-wheel { position:relative; width:min(100%,560px); aspect-ratio:1.18; margin:auto; }
+    .orbit-ring { position:absolute; left:50%; top:50%; width:min(76vw,440px); aspect-ratio:1; transform:translate(-50%,-50%); border:1px solid rgba(225,29,63,.17); border-radius:50%; }
+    .orbit-ring:before,.orbit-ring:after { content:""; position:absolute; inset:11%; border:1px dashed rgba(30,30,30,.12); border-radius:50%; }
+    .orbit-ring:after { inset:0; border:0; background:conic-gradient(from 210deg,transparent 0 75%,rgba(225,29,63,.46) 83%,transparent 90%); mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px)); animation:orbit-spin 28s linear infinite; }
+    .orbit-hand { position:absolute; z-index:1; left:50%; top:50%; width:min(70vw,400px); height:1px; transform-origin:left center; background:linear-gradient(90deg,rgba(225,29,63,.65),transparent); animation:clock-hand 18s linear infinite; pointer-events:none; }
+    .orbit-hand:after { content:""; position:absolute; right:0; top:-3px; width:7px; height:7px; border-radius:50%; background:#e11d3f; box-shadow:0 0 16px rgba(225,29,63,.55); }
+    #orbit-choices { position:absolute; z-index:3; inset:0; animation:orbit-spin 52s linear infinite; }
+    .orbit-choice { position:absolute; z-index:3; display:grid; width:64px; height:64px; place-items:center; overflow:hidden; transform:translate(-50%,-50%); border:3px solid #fff; border-radius:50%; background:#fff; box-shadow:0 8px 24px rgba(0,0,0,.16); transition:scale .25s,border-color .25s,box-shadow .25s; }
+    .orbit-choice:hover,.orbit-choice.active { scale:1.12; border-color:#e11d3f; box-shadow:0 10px 26px rgba(225,29,63,.25); }
+    .orbit-choice img { width:100%; height:100%; object-fit:cover; }
+    .orbit-choice span { position:absolute; inset:auto 0 0; padding:2px 1px; background:rgba(0,0,0,.64); color:#fff; font-size:8px; font-weight:700; text-align:center; animation:orbit-spin-reverse 52s linear infinite; }
+    .hero-car-frame { position:absolute; z-index:2; left:50%; top:50%; width:78%; height:55%; transform:translate(-50%,-50%); overflow:hidden; border:7px solid #fff; border-radius:24px; background:#ececef; box-shadow:0 26px 70px rgba(25,25,25,.2); }
+    .hero-car-frame:after { content:""; position:absolute; inset:55% 0 0; background:linear-gradient(0deg,rgba(0,0,0,.35),transparent); pointer-events:none; }
+    .hero-car-frame img { width:100%; height:100%; object-fit:cover; transition:opacity .18s,transform .5s; }
+    .hero-car-frame img.changing { opacity:.1; transform:scale(.94) rotateY(24deg); }
+    .wheel-price { position:absolute; z-index:4; right:7%; bottom:4%; border:1px solid rgba(255,255,255,.65); border-radius:15px; background:rgba(255,255,255,.88); padding:10px 15px; box-shadow:0 10px 35px rgba(0,0,0,.1); backdrop-filter:blur(12px); }
+    @keyframes orbit-spin { to { transform:rotate(360deg); } }
+    @keyframes orbit-spin-reverse { to { transform:rotate(-360deg); } }
+    @keyframes clock-hand { to { transform:rotate(360deg); } }
+    .scroll-cue { animation:cue 1.6s ease-in-out infinite; }
+    @keyframes cue { 50% { transform:translateY(6px); opacity:.55; } }
+    .admin-shell { background:#f4f4f6; color:#171717; }
+    .admin-nav.active { background:#171717; color:#fff; }
+    .admin-nav { color:#666; }
+    .admin-input { width:100%; border:1px solid #e3e3e6; border-radius:12px; background:#fff; padding:11px 12px; color:#171717; outline:none; }
+    .admin-input:focus { border-color:#e11d3f; box-shadow:0 0 0 3px rgba(225,29,63,.08); }
+    .admin-table { width:100%; border-collapse:collapse; }
+    .admin-table th { padding:12px; color:#858585; font-size:11px; font-weight:700; text-align:left; }
+    .admin-table td { border-top:1px solid #eeeef0; padding:12px; font-size:13px; vertical-align:middle; }
+    .admin-table-wrap { overflow-x:auto; border:1px solid #ececef; border-radius:16px; background:#fff; }
+    .admin-stat { border:1px solid #ececef; border-radius:18px; background:#fff; padding:18px; }
+    .lang-button { transition:background .2s,color .2s; }
+    .lang-button[aria-pressed="true"] { background:#e11d3f; color:#fff; }
+    .admin-route > header,.admin-route > main,.admin-route > footer { display:none!important; }
+    #admin-auth-screen { position:fixed; inset:0; z-index:80; display:grid; place-items:center; background:radial-gradient(ellipse at 80% 20%,rgba(225,29,63,.12),transparent 40%),#f5f5f6; padding:20px; }
+    #admin-auth-screen.hidden { display:none!important; }
+    @media(max-width:767px) { .hero-wheel {width:min(100%,460px); aspect-ratio:1.16;} .orbit-ring {width:min(76vw,350px)} .orbit-hand {width:min(68vw,320px)} .orbit-choice {width:52px;height:52px} .hero-car-frame {width:79%;height:53%;border-width:5px;border-radius:18px} .wheel-price {right:2%;bottom:2%;padding:8px 11px} main > section {scroll-snap-stop:normal} }
+    @media (prefers-reduced-motion: reduce) { html {scroll-behavior:auto;} *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;} .reveal {opacity:1;transform:none;} }
+  </style>
+</head>
+<body class="antialiased">
+  <header class="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-black/70 backdrop-blur-xl">
+    <nav class="mx-auto flex h-[74px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Asosiy navigatsiya">
+      <a href="#top" class="brand flex items-center gap-2.5 font-extrabold tracking-tight" aria-label="RentCar House bosh sahifa">
+        <img src="/assets/rentcar-house-logo.jpg" alt="RentCar House" class="h-[60px] w-[150px] rounded-xl object-cover object-center shadow-sm sm:h-[68px] sm:w-[170px]" />
+      </a>
+      <div class="hidden items-center gap-7 text-sm text-zinc-300 md:flex">
+        <a class="transition hover:text-amber-400" href="#catalog">Katalog</a><a class="transition hover:text-amber-400" href="#how">Qanday ishlaydi</a><a class="transition hover:text-amber-400" href="#conditions">Shartlar</a><a class="transition hover:text-amber-400" href="#contacts">Aloqa</a>
+      </div>
+      <div class="hidden items-center gap-1 rounded-full border border-white/10 p-1 text-[11px] font-semibold text-zinc-400 md:flex" aria-label="Tilni tanlash"><i data-lucide="languages" class="ml-1 h-3.5 w-3.5"></i><button data-language="uz" aria-pressed="true" class="lang-button rounded-full px-2 py-1">🇺🇿 UZ</button><button data-language="ru" aria-pressed="false" class="lang-button rounded-full px-2 py-1">🇷🇺 RU</button><button data-language="en" aria-pressed="false" class="lang-button rounded-full px-2 py-1">🇬🇧 EN</button></div>
+      <a href="https://t.me/RentacarhouseRH" target="_blank" rel="noreferrer" class="hidden items-center gap-2 rounded-full bg-amber-500 px-4 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400 lg:flex"><i data-lucide="send" class="h-4 w-4"></i> Telegram</a>
+      <button id="menu-toggle" class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-white md:hidden" aria-label="Menyuni ochish" aria-expanded="false"><i data-lucide="menu" class="h-5 w-5"></i></button>
+    </nav>
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-[#0d0d0d] px-5 pb-5 pt-3 md:hidden">
+      <div class="grid gap-1 text-sm text-zinc-300"><a class="rounded-lg px-3 py-2.5 hover:bg-white/5" href="#catalog">Katalog</a><a class="rounded-lg px-3 py-2.5 hover:bg-white/5" href="#how">Qanday ishlaydi</a><a class="rounded-lg px-3 py-2.5 hover:bg-white/5" href="#conditions">Shartlar</a><a class="rounded-lg px-3 py-2.5 hover:bg-white/5" href="#contacts">Aloqa</a></div>
+      <div class="mt-3 flex gap-2"><a href="tel:+998987726333" class="flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 py-3 text-sm font-semibold"><i data-lucide="phone" class="h-4 w-4"></i> Qo'ng'iroq</a><a href="https://t.me/RentacarhouseRH" class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 text-sm font-bold text-black"><i data-lucide="send" class="h-4 w-4"></i> Telegram</a></div>
+      <div class="mt-4 flex justify-center gap-2 text-xs"><button data-language="uz" class="lang-button rounded-full px-3 py-2" aria-pressed="true">🇺🇿 UZ</button><button data-language="ru" class="lang-button rounded-full px-3 py-2" aria-pressed="false">🇷🇺 RU</button><button data-language="en" class="lang-button rounded-full px-3 py-2" aria-pressed="false">🇬🇧 EN</button></div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-bg relative flex items-center pt-[74px]">
+      <div class="hero-layout mx-auto grid w-full max-w-7xl gap-2 px-4 pb-10 pt-7 sm:px-6 lg:grid-cols-[.86fr_1.14fr] lg:items-center lg:gap-3 lg:px-8">
+        <div class="hero-copy relative z-10 max-w-xl py-4 lg:py-0">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white/80 px-3.5 py-2 text-xs font-bold text-rose-700 shadow-sm"><span class="h-2 w-2 animate-pulse rounded-full bg-rose-600"></span> Toshkentda mashina ijarasi</div>
+          <h1 class="text-[2.5rem] font-extrabold leading-[1.04] tracking-[-.05em] sm:text-6xl lg:text-[64px]">Yo'lingiz. <span class="text-amber-500">Sizning</span><br/>qoidalaringiz.</h1>
+          <p class="mt-5 max-w-md text-base leading-7 text-zinc-500 sm:text-lg">Mashinani aylana menyudan tanlang. Qolganini biz tez va oson hal qilamiz.</p>
+          <div class="mt-7 flex items-end justify-between gap-4"><div><p class="text-xs font-bold uppercase tracking-[.2em] text-zinc-500">Tanlangan avtomobil</p><h2 id="hero-model-name" class="mt-1 text-2xl font-extrabold sm:text-3xl">Chevrolet Cobalt</h2><p class="mt-1 text-sm text-zinc-500"><span id="hero-model-year">2024</span> · Avtomat · 5 o'rin</p></div><div class="text-right"><b id="hero-model-price" class="text-2xl font-extrabold text-amber-500">$35</b><span class="block text-xs text-zinc-500">kuniga</span></div></div>
+          <button id="hero-book-button" class="mt-5 inline-flex items-center gap-2 rounded-full bg-amber-500 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-rose-500/20 transition hover:-translate-y-0.5 hover:bg-rose-700">Shu mashinani tanlash <i data-lucide="arrow-up-right" class="h-4 w-4"></i></button>
+        </div>
+        <div class="hero-wheel" aria-label="Avtomobil tanlash aylanasi">
+          <div class="orbit-ring"></div><div class="orbit-hand"></div><div id="orbit-choices"></div>
+          <div class="hero-car-frame"><img id="hero-car-image" src="" alt="Tanlangan avtomobil"/><div class="absolute bottom-3 left-4 z-[3] text-[10px] font-bold uppercase tracking-[.2em] text-white">RENTCAR HOUSE</div></div>
+          <div class="wheel-price"><span id="wheel-index" class="text-[9px] font-bold uppercase tracking-widest text-zinc-500">01 — 08</span><p class="text-xs font-extrabold">Aylantiring · tanlang</p></div>
+        </div>
+        <form id="quick-booking" class="glass relative z-10 grid gap-2 rounded-2xl p-3 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end sm:p-4 lg:col-span-2 lg:mx-auto lg:w-[82%]">
+          <label class="px-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500">Olib ketish<input id="quick-start" type="date" required class="mt-1 block w-full border-0 bg-transparent px-0 py-2 text-sm font-semibold text-zinc-800 outline-none" /></label>
+          <label class="px-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500">Qaytarish<input id="quick-end" type="date" required class="mt-1 block w-full border-0 bg-transparent px-0 py-2 text-sm font-semibold text-zinc-800 outline-none" /></label>
+          <label class="px-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500">Toifa<select id="quick-class" class="mt-1 block w-full border-0 bg-transparent px-0 py-2 text-sm font-semibold text-zinc-800 outline-none"><option value="all">Barchasi</option><option value="Ekonom">Ekonom</option><option value="Komfort">Komfort</option><option value="Biznes">Biznes</option><option value="SUV / Krossover">SUV / Krossover</option><option value="Premium">Premium</option></select></label>
+          <button class="flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-rose-700">Mashina tanlash <i data-lucide="arrow-down" class="h-4 w-4"></i></button>
+        </form>
+        <a href="#catalog" class="scroll-cue mx-auto mt-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.2em] text-zinc-500 lg:col-span-2">Pastga suring <i data-lucide="arrow-down" class="h-3.5 w-3.5"></i></a>
+      </div>
+    </section>
+
+    <section id="catalog" class="relative py-20 sm:py-28"><div class="pointer-events-none absolute inset-0 grid-bg opacity-[.16]"></div><div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p class="text-xs font-bold uppercase tracking-[.24em] text-amber-400">Avtoparkimiz</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">Sizga mos avtomobil</h2><p class="mt-3 max-w-xl text-sm leading-6 text-zinc-400 sm:text-base">Har bir safar uchun tayyorlangan, toza va texnik ko'rikdan o'tgan avtomobillar.</p></div><a href="#conditions" class="flex items-center gap-2 text-sm font-semibold text-amber-400 transition hover:text-amber-300">Ijara shartlari <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a></div>
+      <div id="filter-list" class="reveal mt-8 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Avtomobil toifasini filtrlash"></div>
+      <div id="car-grid" class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+      <p id="empty-results" class="hidden py-14 text-center text-sm text-zinc-400">Bu toifada hozircha avtomobil topilmadi.</p>
+    </div></section>
+
+    <section id="how" class="border-y border-white/[.06] bg-[#101010] py-20 sm:py-24"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="reveal mx-auto max-w-2xl text-center"><p class="text-xs font-bold uppercase tracking-[.24em] text-amber-400">Oddiy va tez</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">Qanday ishlaydi?</h2><p class="mt-4 text-sm leading-6 text-zinc-400 sm:text-base">Uchta oddiy qadam — va siz allaqachon yo'ldasiz.</p></div><div class="mt-12 grid gap-4 md:grid-cols-3">
+      <article class="reveal glass relative rounded-2xl p-6 sm:p-8"><span class="absolute right-6 top-5 text-5xl font-extrabold text-white/[.06]">01</span><span class="grid h-12 w-12 place-items-center rounded-2xl bg-amber-500/10 text-amber-400"><i data-lucide="car-front" class="h-6 w-6"></i></span><h3 class="mt-7 text-lg font-bold">Mashinani tanlang</h3><p class="mt-2 text-sm leading-6 text-zinc-400">Katalogdan safaringiz va byudjetingizga mos avtomobilni tanlang.</p></article>
+      <article class="reveal glass relative rounded-2xl p-6 sm:p-8"><span class="absolute right-6 top-5 text-5xl font-extrabold text-white/[.06]">02</span><span class="grid h-12 w-12 place-items-center rounded-2xl bg-amber-500/10 text-amber-400"><i data-lucide="files" class="h-6 w-6"></i></span><h3 class="mt-7 text-lg font-bold">Hujjatlarni yuboring</h3><p class="mt-2 text-sm leading-6 text-zinc-400">Pasport va haydovchilik guvohnomangiz ma'lumotlarini yuboring.</p></article>
+      <article class="reveal glass relative rounded-2xl p-6 sm:p-8"><span class="absolute right-6 top-5 text-5xl font-extrabold text-white/[.06]">03</span><span class="grid h-12 w-12 place-items-center rounded-2xl bg-amber-500/10 text-amber-400"><i data-lucide="key-round" class="h-6 w-6"></i></span><h3 class="mt-7 text-lg font-bold">Mashinani qabul qiling</h3><p class="mt-2 text-sm leading-6 text-zinc-400">Avtomobilni manzilingizda qabul qiling va yo'lga chiqing.</p></article>
+    </div></div></section>
+
+    <section class="py-20 sm:py-24"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="reveal grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-center"><div><p class="text-xs font-bold uppercase tracking-[.24em] text-amber-400">Ishonch bilan yo'lga chiqing</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">Nega RentCar House?</h2><p class="mt-4 max-w-lg text-sm leading-6 text-zinc-400 sm:text-base">Safaringiz davomida ham biz yoningizdamiz. Qulay xizmat va ishonchli avtomobillar — har kuni.</p><div class="mt-8 grid gap-5">
+      <div class="flex gap-4"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-500/10 text-amber-400"><i data-lucide="headset" class="h-5 w-5"></i></span><div><h3 class="font-bold">24/7 qo'llab-quvvatlash</h3><p class="mt-1 text-sm text-zinc-500">Savolingiz bo'lsa, istalgan vaqtda aloqadamiz.</p></div></div>
+      <div class="flex gap-4"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-500/10 text-amber-400"><i data-lucide="shield-check" class="h-5 w-5"></i></span><div><h3 class="font-bold">Sug'urta va ishonch</h3><p class="mt-1 text-sm text-zinc-500">Har bir avtomobil sug'urta va texnik ko'rikdan o'tgan.</p></div></div>
+      <div class="flex gap-4"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-500/10 text-amber-400"><i data-lucide="map-pin" class="h-5 w-5"></i></span><div><h3 class="font-bold">Toshkent bo'ylab yetkazib berish</h3><p class="mt-1 text-sm text-zinc-500">Avtomobilni sizga qulay manzilga olib boramiz.</p></div></div>
+    </div></div><div class="min-w-0"><div class="mb-4 flex items-end justify-between"><div><p class="text-xs font-bold uppercase tracking-[.2em] text-zinc-500">Biz bilan safarlar</p><h3 class="mt-1 text-xl font-bold">Instagram'dan lavhalar</h3></div><a href="https://instagram.com/rentcarhouse" target="_blank" rel="noreferrer" class="text-sm font-semibold text-amber-400 hover:text-amber-300">@rentcarhouse ↗</a></div><div class="reel-track flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3">
+      <a href="https://instagram.com/rentcarhouse" target="_blank" rel="noreferrer" class="group relative aspect-[.72] w-[44%] shrink-0 snap-start overflow-hidden rounded-2xl sm:w-[31%]"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=85" alt="Sport avtomobil" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"/><div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></div><i data-lucide="play" class="absolute right-3 top-3 h-4 w-4 fill-white text-white"></i><span class="absolute bottom-4 left-4 text-xs font-semibold">Shahar ritmi</span></a>
+      <a href="https://instagram.com/rentcarhouse" target="_blank" rel="noreferrer" class="group relative aspect-[.72] w-[44%] shrink-0 snap-start overflow-hidden rounded-2xl sm:w-[31%]"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=85" alt="Shahar ko'chasidagi avtomobil" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"/><div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></div><i data-lucide="play" class="absolute right-3 top-3 h-4 w-4 fill-white text-white"></i><span class="absolute bottom-4 left-4 text-xs font-semibold">Yangi manzillar</span></a>
+      <a href="https://instagram.com/rentcarhouse" target="_blank" rel="noreferrer" class="group relative aspect-[.72] w-[44%] shrink-0 snap-start overflow-hidden rounded-2xl sm:w-[31%]"><img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=600&q=85" alt="Yo'ldagi avtomobil" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"/><div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></div><i data-lucide="play" class="absolute right-3 top-3 h-4 w-4 fill-white text-white"></i><span class="absolute bottom-4 left-4 text-xs font-semibold">Safarga tayyor</span></a>
+      <a href="https://instagram.com/rentcarhouse" target="_blank" rel="noreferrer" class="group relative aspect-[.72] w-[44%] shrink-0 snap-start overflow-hidden rounded-2xl sm:w-[31%]"><img src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=600&q=85" alt="Premium sedan" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"/><div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></div><i data-lucide="play" class="absolute right-3 top-3 h-4 w-4 fill-white text-white"></i><span class="absolute bottom-4 left-4 text-xs font-semibold">Premium tanlov</span></a>
+    </div></div></div></div></section>
+
+    <section id="conditions" class="border-y border-white/[.06] bg-[#101010] py-20 sm:py-24"><div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:px-8"><div class="reveal"><p class="text-xs font-bold uppercase tracking-[.24em] text-amber-400">Hammasi ochiq</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">Ijara shartlari</h2><p class="mt-4 max-w-md text-sm leading-6 text-zinc-400">Ijaraga olish uchun bir nechta oddiy talablar. Savol tug'ilsa, bizga yozing.</p><div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+      <div class="glass rounded-xl p-4"><i data-lucide="user-round-check" class="h-5 w-5 text-amber-400"></i><p class="mt-3 text-xs text-zinc-500">Haydovchi yoshi</p><b class="mt-1 block text-sm">20 yoshdan katta</b></div><div class="glass rounded-xl p-4"><i data-lucide="contact-round" class="h-5 w-5 text-amber-400"></i><p class="mt-3 text-xs text-zinc-500">Kerakli hujjatlar</p><b class="mt-1 block text-sm">Haydovchilik guvohnomasi va pasport/ID</b></div><div class="glass rounded-xl p-4"><i data-lucide="wallet" class="h-5 w-5 text-amber-400"></i><p class="mt-3 text-xs text-zinc-500">Zalog</p><b class="mt-1 block text-sm">$100</b></div><div class="glass rounded-xl p-4"><i data-lucide="gauge" class="h-5 w-5 text-amber-400"></i><p class="mt-3 text-xs text-zinc-500">Probeg</p><b class="mt-1 block text-sm">Limitsiz</b></div>
+    </div></div><div class="reveal"><h3 class="mb-5 text-xl font-bold">Ko'p so'raladigan savollar</h3><div id="faq-list" class="grid gap-3">
+      <article class="faq-item glass rounded-2xl px-5"><button class="faq-trigger flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded="false"><span class="text-sm font-semibold">Avtomobilni qanday band qilsam bo'ladi?</span><i data-lucide="chevron-down" class="faq-chevron h-4 w-4 shrink-0 text-zinc-400"></i></button><div class="faq-content"><div><p class="pb-5 text-sm leading-6 text-zinc-400">Katalogdan mashina va sanalarni tanlab, formani yuboring. Bron so'rovingiz sayt orqali saqlanadi. Menejerimiz tasdiqlash uchun siz bilan bog'lanadi.</p></div></div></article>
+      <article class="faq-item glass rounded-2xl px-5"><button class="faq-trigger flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded="false"><span class="text-sm font-semibold">Zalog va probeg shartlari qanday?</span><i data-lucide="chevron-down" class="faq-chevron h-4 w-4 shrink-0 text-zinc-400"></i></button><div class="faq-content"><div><p class="pb-5 text-sm leading-6 text-zinc-400">Zalog — $100. Kunlik probeg limiti yo'q, avtomobilni limitsiz masofaga haydashingiz mumkin.</p></div></div></article>
+      <article class="faq-item glass rounded-2xl px-5"><button class="faq-trigger flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded="false"><span class="text-sm font-semibold">Toshkentdan tashqariga chiqish mumkinmi?</span><i data-lucide="chevron-down" class="faq-chevron h-4 w-4 shrink-0 text-zinc-400"></i></button><div class="faq-content"><div><p class="pb-5 text-sm leading-6 text-zinc-400">Ha, ayrim yo'nalishlarda mumkin. Safardan oldin menejer bilan yo'nalishni kelishib oling — qo'shimcha shartlar bo'lishi mumkin.</p></div></div></article>
+      <article class="faq-item glass rounded-2xl px-5"><button class="faq-trigger flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded="false"><span class="text-sm font-semibold">Avtomobilni boshqa manzilda topshirsam bo'ladimi?</span><i data-lucide="chevron-down" class="faq-chevron h-4 w-4 shrink-0 text-zinc-400"></i></button><div class="faq-content"><div><p class="pb-5 text-sm leading-6 text-zinc-400">Toshkent shahri bo'ylab olib ketish va topshirish manzilini kelishib olishingiz mumkin. Aeroportdan kutib olish xizmati ham mavjud.</p></div></div></article>
+    </div></div></div></section>
+  </main>
+
+  <footer id="contacts" class="relative overflow-hidden pt-16 sm:pt-20"><div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-amber-500/10 blur-[100px]"></div><div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="grid gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_.8fr_1fr_1fr]"><div><a href="#top" class="brand inline-flex items-center"><img src="/assets/rentcar-house-logo.jpg" alt="RentCar House" class="h-[70px] w-[175px] rounded-xl object-cover object-center shadow-sm" /></a><p class="mt-4 max-w-xs text-sm leading-6 text-zinc-500">Toshkentda avtomobil ijarasi — qulay, ishonchli va shaffof.</p><a href="https://instagram.com/rentcarhouse" target="_blank" rel="noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm text-zinc-300 transition hover:text-amber-400"><i data-lucide="instagram" class="h-4 w-4"></i> @rentcarhouse</a></div>
+      <div><h3 class="text-xs font-bold uppercase tracking-[.18em] text-zinc-500">Navigatsiya</h3><div class="mt-4 grid gap-3 text-sm text-zinc-300"><a class="hover:text-amber-400" href="#catalog">Avtomobillar</a><a class="hover:text-amber-400" href="#how">Qanday ishlaydi</a><a class="hover:text-amber-400" href="#conditions">Ijara shartlari</a></div></div>
+      <div><h3 class="text-xs font-bold uppercase tracking-[.18em] text-zinc-500">Biz bilan bog'laning</h3><a href="tel:+998987726333" class="mt-4 flex items-center gap-2 text-lg font-bold hover:text-amber-400"><i data-lucide="phone" class="h-4 w-4 text-amber-400"></i> +998 98 772 63 33</a><a href="tel:+998337726333" class="mt-2 flex items-center gap-2 text-lg font-bold hover:text-amber-400"><i data-lucide="phone" class="h-4 w-4 text-amber-400"></i> +998 33 772 63 33</a><p class="mt-3 flex items-center gap-2 text-sm text-zinc-500"><i data-lucide="clock-3" class="h-4 w-4"></i> Har kuni, 24/7</p><a href="https://t.me/RentacarhouseRH" target="_blank" rel="noreferrer" class="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold transition hover:border-amber-500/40 hover:text-amber-400"><i data-lucide="send" class="h-4 w-4"></i> Telegram orqali yozing</a><a href="https://t.me/Rentacarhouse" target="_blank" rel="noreferrer" class="mt-2 flex items-center gap-2 text-xs font-semibold text-zinc-500 hover:text-amber-500"><i data-lucide="radio" class="h-3.5 w-3.5"></i> Telegram kanal</a></div>
+      <a href="https://www.google.com/maps?q=41.3058800,69.3341470" target="_blank" rel="noreferrer" class="group relative min-h-[180px] overflow-hidden rounded-2xl border border-white/10 bg-[#151515] p-4"><div class="absolute inset-0 opacity-40" style="background-image:linear-gradient(rgba(10,10,10,.1),rgba(10,10,10,.75)),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=700&q=75');background-size:cover;background-position:center"></div><div class="relative flex h-full flex-col justify-between"><span class="grid h-10 w-10 place-items-center rounded-xl bg-amber-500 text-black"><i data-lucide="map-pin" class="h-5 w-5"></i></span><span><b class="text-sm">Toshkent, O'zbekiston</b><span class="mt-1 flex items-center gap-1 text-xs text-zinc-400 group-hover:text-amber-300">Xaritada ko'rish <i data-lucide="arrow-up-right" class="h-3 w-3"></i></span></span></div></a>
+    </div><div class="flex flex-col gap-3 py-5 text-xs text-zinc-600 sm:flex-row sm:items-center sm:justify-between"><p>© <span id="year"></span> RentCar House. Barcha huquqlar himoyalangan.</p><p>Toshkentda siz uchun tayyorlangan.</p></div></div></footer>
+
+  <div id="admin-auth-screen" class="hidden">
+    <form id="admin-login-form" class="w-full max-w-sm rounded-3xl border border-black/10 bg-white p-7 shadow-2xl shadow-black/10 sm:p-9">
+      <span class="grid h-12 w-12 place-items-center rounded-2xl bg-rose-600 text-white"><i data-lucide="lock-keyhole" class="h-5 w-5"></i></span>
+      <p class="mt-7 text-[10px] font-extrabold uppercase tracking-[.22em] text-rose-600">Yopiq bo‘lim</p><h1 class="mt-2 text-2xl font-extrabold">Admin paneli</h1><p class="mt-2 text-sm text-zinc-500">Kirish uchun administrator parolini kiriting.</p>
+      <label class="mt-6 block text-xs font-bold text-zinc-600">Parol<input id="admin-password" type="password" autocomplete="current-password" required class="admin-input mt-2" placeholder="Admin paroli" /></label>
+      <p id="admin-auth-error" class="mt-3 hidden rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700"></p>
+      <button class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-rose-700"><i data-lucide="log-in" class="h-4 w-4"></i> Kirish</button>
+      <a href="/" class="mt-4 block text-center text-xs text-zinc-500 transition hover:text-rose-600">Asosiy saytga qaytish</a>
+    </form>
+  </div>
+
+  <div id="admin-panel" class="admin-shell fixed inset-0 z-[60] hidden overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <div class="sticky top-0 z-10 border-b border-black/10 bg-white/90 backdrop-blur-xl"><div class="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"><div class="flex items-center gap-3"><img src="/assets/rentcar-house-logo.jpg" alt="RentCar House" class="h-12 w-[120px] rounded-lg object-cover object-center"/><span class="text-[10px] text-zinc-500">Boshqaruv paneli</span></div><button id="close-admin" class="flex items-center gap-2 rounded-xl border border-black/10 px-3 py-2 text-xs font-bold"><i data-lucide="log-out" class="h-4 w-4"></i><span>Chiqish</span></button></div></div>
+    <div class="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8"><div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p class="text-xs font-bold uppercase tracking-[.2em] text-rose-600">Ish maydoni</p><h1 id="admin-title" class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Boshqaruv paneli</h1><p class="mt-2 text-sm text-zinc-500">Avtopark va bron so'rovlarini boshqaring.</p></div><span class="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-2 text-[11px] font-semibold text-emerald-800"><i data-lucide="cloud" class="h-3.5 w-3.5"></i> Onlayn bronlar bazadan keladi</span></div>
+      <p id="admin-data-error" class="mt-5 hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700"></p>
+      <div class="mt-7 flex gap-2 overflow-x-auto border-b border-black/10 pb-3"><button class="admin-nav active flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-bold" data-admin-tab="overview"><i data-lucide="layout-dashboard" class="h-3.5 w-3.5"></i>Umumiy</button><button class="admin-nav flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-bold" data-admin-tab="cars"><i data-lucide="car-front" class="h-3.5 w-3.5"></i>Avtomobillar</button><button class="admin-nav flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-bold" data-admin-tab="bookings"><i data-lucide="clipboard-list" class="h-3.5 w-3.5"></i>Bronlar</button></div>
+      <section id="admin-overview" class="admin-page pt-6"><div id="admin-stats" class="grid gap-3 sm:grid-cols-3"></div><div class="mt-7 grid gap-5 lg:grid-cols-[1.2fr_.8fr]"><div class="rounded-2xl border border-black/10 bg-white p-5"><div class="flex items-center justify-between"><h2 class="font-bold">So'nggi bron so'rovlari</h2><button class="flex items-center gap-1 text-xs font-bold text-rose-600" data-go-tab="bookings">Barchasi <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></button></div><div id="admin-recent" class="mt-4"></div></div><div class="rounded-2xl bg-[#171717] p-5 text-white"><i data-lucide="circle-help" class="h-5 w-5 text-rose-400"></i><h2 class="mt-4 font-bold">Admin panel haqida</h2><p class="mt-2 text-xs leading-5 text-white/65">Saytdan yuborilgan bronlar onlayn bazaga saqlanadi va barcha qurilmada ko‘rinadi. Holatini shu paneldan yangilang.</p><p class="mt-4 border-t border-white/10 pt-3 text-[10px] leading-4 text-white/40">Avtopark sozlamalari hozircha brauzer xotirasida qoladi.</p></div></div></section>
+      <section id="admin-cars" class="admin-page hidden pt-6"><div class="grid gap-5 lg:grid-cols-[.7fr_1.3fr]"><form id="admin-car-form" class="h-fit rounded-2xl border border-black/10 bg-white p-5"><div class="mb-4"><p class="text-[10px] font-bold uppercase tracking-widest text-rose-600">Yangi e'lon</p><h2 class="mt-1 text-lg font-extrabold">Avtomobil qo'shish</h2></div><div class="grid gap-3"><label class="text-[11px] font-bold text-zinc-500">Model nomi<input name="name" required class="admin-input mt-1.5" placeholder="Masalan: Kia K5" /></label><div class="grid grid-cols-2 gap-3"><label class="text-[11px] font-bold text-zinc-500">Yili<input name="year" type="number" min="2000" max="2035" value="2025" required class="admin-input mt-1.5" /></label><label class="text-[11px] font-bold text-zinc-500">Narxi / kun ($)<input name="price" type="number" min="1" required class="admin-input mt-1.5" placeholder="50" /></label></div><label class="text-[11px] font-bold text-zinc-500">Toifasi<select name="category" class="admin-input mt-1.5"><option>Ekonom</option><option>Komfort</option><option>Biznes</option><option>SUV / Krossover</option><option>Premium</option></select></label><label class="text-[11px] font-bold text-zinc-500">Rasm manzili<input name="image" type="url" required class="admin-input mt-1.5" placeholder="https://..." /></label><button class="mt-1 flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-rose-700"><i data-lucide="plus" class="h-4 w-4"></i> Avtomobilni saqlash</button></div></form><div><div class="mb-3 flex items-center justify-between"><h2 class="font-bold">Avtopark</h2><span id="admin-car-count" class="text-xs text-zinc-500"></span></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Avtomobil</th><th>Toifa</th><th>Narx</th><th>Holat</th><th></th></tr></thead><tbody id="admin-car-rows"></tbody></table></div></div></div></section>
+      <section id="admin-bookings" class="admin-page hidden pt-6"><div class="mb-4 flex flex-wrap items-end justify-between gap-3"><div><h2 class="text-xl font-extrabold">Bron so'rovlari</h2><p class="mt-1 text-xs text-zinc-500">Buyurtma formasidan yuborilgan so'rovlar ro'yxati.</p></div><button id="clear-bookings" class="flex items-center gap-2 rounded-xl border border-black/10 px-3 py-2 text-xs font-bold text-zinc-500 transition hover:border-rose-200 hover:text-rose-600"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i>Ro'yxatni tozalash</button></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Mijoz</th><th>Avtomobil</th><th>Sana / kun</th><th>Jami</th><th>Holat</th><th></th></tr></thead><tbody id="admin-booking-rows"></tbody></table></div><p id="admin-empty-bookings" class="hidden rounded-2xl border border-dashed border-black/15 bg-white py-14 text-center text-sm text-zinc-500">Hozircha bron so'rovlari yo'q.</p></section>
+    </div>
+  </div>
+
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-scroll relative max-h-[94vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/10 bg-[#111] shadow-2xl shadow-black/60">
+      <button id="modal-close" class="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-black/50 text-zinc-300 transition hover:text-white" aria-label="Yopish"><i data-lucide="x" class="h-5 w-5"></i></button>
+      <div class="grid md:grid-cols-[.82fr_1.18fr]"><div class="relative min-h-[180px] overflow-hidden md:min-h-full"><img id="modal-car-image" class="absolute inset-0 h-full w-full object-cover" alt="Tanlangan avtomobil"/><div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/10 md:bg-gradient-to-r"></div><div class="absolute bottom-5 left-5 right-5"><span id="modal-car-category" class="rounded-full border border-white/20 bg-black/30 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-300 backdrop-blur"></span><h2 id="modal-title" class="mt-2 text-2xl font-extrabold"></h2><p id="modal-car-meta" class="mt-1 text-xs text-zinc-300"></p></div></div>
+      <div class="p-5 sm:p-7"><div class="mb-5"><p class="text-xs font-semibold uppercase tracking-[.18em] text-amber-400">Saytda onlayn bron</p><p class="mt-1 text-xs text-zinc-500">So‘rov shu saytda saqlanadi va admin panelda ko‘rinadi.</p></div>
+        <div class="mb-3 rounded-xl border border-rose-100 bg-rose-50 p-3 text-[11px] leading-5 text-zinc-600"><b class="text-rose-700">Ijara talablari:</b> 20 yoshdan katta, haydovchilik guvohnomasi va pasport/ID. Zalog $100 · probeg limitsiz.</div>
+        <form id="booking-form" class="grid gap-3">
+          <div class="grid grid-cols-2 gap-3"><label class="text-[11px] font-medium text-zinc-400">Olib ketish<input id="modal-start" type="date" required class="mt-1.5 w-full rounded-xl border border-white/10 bg-black/40 px-3 py-3 text-xs outline-none focus:border-amber-500" /></label><label class="text-[11px] font-medium text-zinc-400">Qaytarish<input id="modal-end" type="date" required class="mt-1.5 w-full rounded-xl border border-white/10 bg-black/40 px-3 py-3 text-xs outline-none focus:border-amber-500" /></label></div>
+          <div class="rounded-2xl border border-white/10 bg-white/[.025] p-3.5"><p class="mb-2.5 text-xs font-semibold">Qo'shimcha xizmatlar</p><label class="flex cursor-pointer items-center justify-between gap-2 py-1.5 text-xs text-zinc-300"><span class="flex items-center gap-2"><input class="addon h-4 w-4 accent-amber-500" id="addon-driver" type="checkbox" data-price="30" data-kind="daily"/><span>Haydovchi bilan</span></span><span class="text-zinc-500">+$30/kun</span></label><label class="flex cursor-pointer items-center justify-between gap-2 py-1.5 text-xs text-zinc-300"><span class="flex items-center gap-2"><input class="addon h-4 w-4 accent-amber-500" id="addon-airport" type="checkbox" data-price="20" data-kind="once"/><span>Aeroportdan kutib olish</span></span><span class="text-zinc-500">+$20</span></label><label class="flex cursor-pointer items-center justify-between gap-2 py-1.5 text-xs text-zinc-300"><span class="flex items-center gap-2"><input class="addon h-4 w-4 accent-amber-500" id="addon-seat" type="checkbox" data-price="5" data-kind="daily"/><span>Bolalar o'rindig'i</span></span><span class="text-zinc-500">+$5/kun</span></label></div>
+          <div class="grid grid-cols-2 gap-3"><label class="text-[11px] font-medium text-zinc-400">Ismingiz<input id="customer-name" type="text" autocomplete="name" placeholder="Ism Familiya" required class="mt-1.5 w-full rounded-xl border border-white/10 bg-black/40 px-3 py-3 text-sm outline-none placeholder:text-zinc-600 focus:border-amber-500" /></label><label class="text-[11px] font-medium text-zinc-400">Telefon raqamingiz<input id="customer-phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67" required pattern="\+?[0-9 ()-]{9,18}" class="mt-1.5 w-full rounded-xl border border-white/10 bg-black/40 px-3 py-3 text-sm outline-none placeholder:text-zinc-600 focus:border-amber-500" /></label></div>
+          <div class="rounded-2xl border border-amber-500/20 bg-amber-500/[.06] p-4"><div class="flex items-center justify-between text-xs text-zinc-400"><span><span id="rental-days">1</span> kunlik ijara</span><span id="subtotal-text">$0</span></div><div id="discount-row" class="mt-2 hidden items-center justify-between text-xs text-emerald-400"><span>Uzoq muddat chegirmasi (<span id="discount-label">10%</span>)</span><span id="discount-text">−$0</span></div><div id="addons-text" class="mt-2 text-[11px] text-zinc-500"></div><div class="my-3 border-t border-white/10"></div><div class="flex items-end justify-between"><span class="text-sm font-semibold">Jami summa</span><span id="total-text" class="text-2xl font-extrabold text-amber-400">$0</span></div><p class="mt-1 text-right text-[10px] text-zinc-500">USD · yakuniy shartlarni menejer tasdiqlaydi</p></div>
+          <p id="booking-status" class="hidden rounded-xl border px-3 py-3 text-xs leading-5" aria-live="polite"></p>
+          <a id="booking-contact-link" href="https://t.me/RentacarhouseRH" target="_blank" rel="noreferrer" class="hidden text-center text-xs font-bold text-rose-600 hover:text-rose-700">Telegram orqali menejer bilan bog‘lanish ↗</a>
+          <button id="booking-submit-button" type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-3.5 text-sm font-extrabold text-white transition hover:bg-amber-400"><i data-lucide="calendar-check" class="h-4 w-4"></i> Saytda bron qilish</button>
+          <p class="text-center text-[10px] text-zinc-600">Bron so‘rovingiz admin panelga yuboriladi. Menejer siz bilan bog‘lanadi.</p>
+        </form>
+      </div></div>
+    </div>
+  </div>
+
+  <script>
+    const defaultCars = [
+      { name:'Chevrolet Cobalt', year:2024, category:'Ekonom', transmission:'Avtomat', fuel:'Benzin', seats:5, price:35, tag:'Eng ommabop', image:'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=85' },
+      { name:'Chevrolet Onix', year:2024, category:'Komfort', transmission:'Avtomat', fuel:'Benzin', seats:5, price:42, tag:'Yangi', image:'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=85' },
+      { name:'Chevrolet Gentra', year:2023, category:'Komfort', transmission:'Avtomat', fuel:'Benzin', seats:5, price:38, tag:'Tejamkor', image:'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=900&q=85' },
+      { name:'Chevrolet Malibu 2 Turbo', year:2023, category:'Biznes', transmission:'Avtomat', fuel:'Benzin', seats:5, price:75, tag:'Biznes klass', image:'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=85' },
+      { name:'Kia K5', year:2024, category:'Biznes', transmission:'Avtomat', fuel:'Benzin', seats:5, price:78, tag:'Zamonaviy', image:'https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=900&q=85' },
+      { name:'Li Auto L7', year:2024, category:'SUV / Krossover', transmission:'Avtomat', fuel:'Gibrid', seats:5, price:115, tag:'Premium SUV', image:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85' },
+      { name:'Toyota Land Cruiser Prado', year:2025, category:'SUV / Krossover', transmission:'Avtomat', fuel:'Benzin', seats:7, price:130, tag:'7 o‘rinli', image:'/assets/toyota-prado-new.jpg' },
+      { name:'BMW M5', year:2024, category:'Premium', transmission:'Avtomat', fuel:'Benzin', seats:5, price:180, tag:'Maxsus tanlov', image:'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=85' }
+    ];
+    const CAR_STORAGE='rentcar-house-cars-v1', FAVORITE_STORAGE='rentcar-house-favorites-v1';
+    const loadStored=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key));return Array.isArray(value)?value:fallback;}catch{return fallback;}};
+    let cars=loadStored(CAR_STORAGE,defaultCars).map((car,index)=>({...car,image:car.name?.toLowerCase().includes('prado')?'/assets/toyota-prado-new.jpg':car.image,id:car.id||`car-${index}-${car.name}`,active:car.active!==false}));
+    let bookings=[];
+    let favorites=new Set(loadStored(FAVORITE_STORAGE,[]));
+    const saveCars=()=>localStorage.setItem(CAR_STORAGE,JSON.stringify(cars));
+    const saveFavorites=()=>localStorage.setItem(FAVORITE_STORAGE,JSON.stringify([...favorites]));
+    const filters = ['Barchasi','Ekonom','Komfort','Biznes','SUV / Krossover','Premium'];
+    const filterIcons = {'Barchasi':'layout-grid','Ekonom':'leaf','Komfort':'armchair','Biznes':'briefcase','SUV / Krossover':'car-front','Premium':'crown'};
+    let activeFilter = 'Barchasi';
+    let selectedCar = cars[0];
+    const $ = (s, root=document) => root.querySelector(s);
+    const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+    const adminRoute=location.pathname.replace(/\/+$/,'').endsWith('/admin');
+    let adminRefreshTimer=null;
+    if(adminRoute)document.body.classList.add('admin-route');
+    const money = value => '$' + Math.round(value).toLocaleString('en-US');
+    const esc = value => String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const translations = {
+      'Katalog':['Каталог','Cars'], 'Qanday ishlaydi':['Как это работает','How it works'], 'Shartlar':['Условия','Terms'], 'Aloqa':['Контакты','Contact'],
+      'Tilni tanlash':['Выбрать язык','Choose language'], 'Asosiy navigatsiya':['Главная навигация','Main navigation'], 'Avtomobil tanlash aylanasi':['Круговой выбор автомобиля','Circular car selector'], 'Avtomobil toifasini filtrlash':['Фильтр автомобилей по категории','Filter cars by category'], 'Yopish':['Закрыть','Close'],
+      "Qo'ng'iroq":['Позвонить','Call'], 'Menyuni ochish':['Открыть меню','Open menu'], 'Menyuni yopish':['Закрыть меню','Close menu'],
+      'Toshkentda mashina ijarasi':['Аренда авто в Ташкенте','Car rental in Tashkent'],
+      "Yo'lingiz.":['Ваш маршрут.','Your journey.'], 'Sizning':['Ваши','Your'], 'qoidalaringiz.':['правила.','rules.'],
+      'Mashinani aylana menyudan tanlang. Qolganini biz tez va oson hal qilamiz.':['Выберите автомобиль в круговом меню. Остальное мы сделаем быстро и просто.','Choose a car from the circular menu. We’ll take care of the rest quickly and easily.'],
+      'Tanlangan avtomobil':['Выбранный автомобиль','Selected car'], 'Shu mashinani tanlash':['Выбрать эту машину','Choose this car'],
+      'Olib ketish':['Получение','Pick-up'], 'Qaytarish':['Возврат','Return'], 'Toifa':['Класс','Class'], 'Barchasi':['Все','All'],
+      'Mashina tanlash':['Выбрать машину','Choose a car'], 'Pastga suring':['Прокрутите вниз','Scroll down'],
+      'Aylantiring · tanlang':['Прокрутите и выберите','Spin and choose'], 'Avtomobillar tez orada':['Автомобили скоро появятся','Cars coming soon'], 'Hammasi ochiq':['Всё прозрачно','Clear and simple'],
+      'Avtoparkimiz':['Наш автопарк','Our fleet'], 'Sizga mos avtomobil':['Автомобиль для вас','Find your car'],
+      'Har bir safar uchun tayyorlangan, toza va texnik ko\'rikdan o\'tgan avtomobillar.':['Чистые автомобили, прошедшие техосмотр, для каждой поездки.','Clean, inspected cars ready for every trip.'],
+      'Ijara shartlari':['Условия аренды','Rental terms'], 'Ekonom':['Эконом','Economy'], 'Komfort':['Комфорт','Comfort'], 'Biznes':['Бизнес','Business'], 'SUV / Krossover':['SUV / Кроссовер','SUV / Crossover'], 'Premium':['Премиум','Premium'],
+      'Eng ommabop':['Популярный','Popular'], 'Yangi':['Новый','New'], 'Tejamkor':['Экономичный','Fuel efficient'], 'Biznes klass':['Бизнес-класс','Business class'], 'Zamonaviy':['Современный','Modern'], 'Premium SUV':['Премиальный SUV','Premium SUV'], '7 o‘rinli':['7 мест','7 seats'], 'Maxsus tanlov':['Особый выбор','Special pick'], 'Ijara uchun':['В аренду','For rent'],
+      'Avtomat':['Автомат','Automatic'], 'Benzin':['Бензин','Gasoline'], 'Gibrid':['Гибрид','Hybrid'], 'Band qilish':['Забронировать','Book now'], 'Sevimliga saqlash':['В избранное','Save to favorites'], 'Sevimlidan olib tashlash':['Убрать из избранного','Remove from favorites'],
+      'Oddiy va tez':['Просто и быстро','Simple and fast'], 'Qanday ishlaydi?':['Как это работает?','How it works'], 'Uchta oddiy qadam — va siz allaqachon yo\'ldasiz.':['Три простых шага — и вы уже в пути.','Three simple steps and you’re on your way.'],
+      'Mashinani tanlang':['Выберите автомобиль','Choose your car'], 'Katalogdan safaringiz va byudjetingizga mos avtomobilni tanlang.':['Выберите в каталоге автомобиль под вашу поездку и бюджет.','Choose a car that fits your trip and budget.'],
+      'Hujjatlarni yuboring':['Отправьте документы','Send your documents'], 'Pasport va haydovchilik guvohnomangiz ma\'lumotlarini yuboring.':['Отправьте данные паспорта и водительского удостоверения.','Send your passport and driver’s license details.'],
+      'Mashinani qabul qiling':['Получите автомобиль','Pick up the car'], 'Avtomobilni manzilingizda qabul qiling va yo\'lga chiqing.':['Получите автомобиль по удобному адресу и отправляйтесь в путь.','Receive the car at your address and hit the road.'],
+      'Ishonch bilan yo\'lga chiqing':['Путешествуйте спокойно','Travel with confidence'], 'Nega RentCar House?':['Почему RentCar House?','Why RentCar House?'],
+      'Safaringiz davomida ham biz yoningizdamiz. Qulay xizmat va ishonchli avtomobillar — har kuni.':['Мы рядом на протяжении всей поездки. Удобный сервис и надёжные автомобили каждый день.','We’re with you throughout your trip, with reliable cars and helpful service.'],
+      "24/7 qo'llab-quvvatlash":['Поддержка 24/7','24/7 support'], 'Savolingiz bo\'lsa, istalgan vaqtda aloqadamiz.':['Мы на связи в любое время.','We’re here whenever you need us.'],
+      'Sug\'urta va ishonch':['Страхование и надёжность','Insurance and peace of mind'], 'Har bir avtomobil sug\'urta va texnik ko\'rikdan o\'tgan.':['Каждый автомобиль застрахован и прошёл техосмотр.','Every car is insured and inspected.'],
+      'Toshkent bo\'ylab yetkazib berish':['Доставка по Ташкенту','Delivery across Tashkent'], 'Avtomobilni sizga qulay manzilga olib boramiz.':['Доставим автомобиль по удобному адресу.','We’ll deliver the car to your preferred address.'],
+      'Biz bilan safarlar':['Поездки с нами','Rides with us'], "Instagram'dan lavhalar":['Наш Instagram','From our Instagram'], 'Shahar ritmi':['Ритм города','City rhythm'], 'Yangi manzillar':['Новые маршруты','New destinations'], 'Safarga tayyor':['Готов к поездке','Ready to go'], 'Premium tanlov':['Премиальный выбор','Premium choice'],
+      'Hammasi ochiq':['Всё прозрачно','Clear and simple'], 'Ijara shartlari':['Условия аренды','Rental terms'], 'Ijaraga olish uchun bir nechta oddiy talablar. Savol tug\'ilsa, bizga yozing.':['Для аренды нужны несколько простых документов. Если есть вопросы, напишите нам.','A few simple requirements apply. Message us if you have questions.'],
+      'Haydovchi yoshi':['Возраст водителя','Driver age'], '20 yoshdan katta':['Старше 20 лет','Over 20 years old'], 'Kerakli hujjatlar':['Документы','Required documents'], 'Haydovchilik guvohnomasi va pasport/ID':['Водительское удостоверение и паспорт/ID','Driver’s license and passport/ID'], 'Zalog':['Залог','Deposit'], 'Probeg':['Пробег','Mileage'], 'Limitsiz':['Без ограничений','Unlimited'],
+      "Ko'p so'raladigan savollar":['Частые вопросы','Frequently asked questions'], 'Avtomobilni qanday band qilsam bo\'ladi?':['Как забронировать автомобиль?','How do I book a car?'],
+      'Katalogdan mashinani tanlab, sanalarni belgilang va ma\'lumotlaringizni Telegram orqali yuboring. Menejerimiz bandlovni tasdiqlash uchun siz bilan bog\'lanadi.':['Выберите автомобиль и даты, затем отправьте данные через форму. Менеджер свяжется с вами для подтверждения заявки.','Choose a car and dates, then submit the form. Our manager will contact you to confirm the request.'],
+      'Zalog va probeg shartlari qanday?':['Каковы условия залога и пробега?','What are the deposit and mileage terms?'], 'Zalog — $100. Kunlik probeg limiti yo\'q, avtomobilni limitsiz masofaga haydashingiz mumkin.':['Залог — $100. Ограничения по пробегу нет.','Deposit is $100. There is no mileage limit.'],
+      'Toshkentdan tashqariga chiqish mumkinmi?':['Можно ли выезжать за пределы Ташкента?','Can I drive outside Tashkent?'], 'Ha, ayrim yo\'nalishlarda mumkin. Safardan oldin menejer bilan yo\'nalishni kelishib oling — qo\'shimcha shartlar bo\'lishi mumkin.':['Да, для некоторых маршрутов. Согласуйте поездку с менеджером заранее.','Yes, some routes are allowed. Confirm your route with the manager first.'],
+      'Avtomobilni boshqa manzilda topshirsam bo\'ladimi?':['Можно вернуть автомобиль по другому адресу?','Can I return the car to another address?'], 'Toshkent shahri bo\'ylab olib ketish va topshirish manzilini kelishib olishingiz mumkin. Aeroportdan kutib olish xizmati ham mavjud.':['Можно согласовать адрес получения и возврата по Ташкенту. Доступна встреча в аэропорту.','Pick-up and return locations can be arranged across Tashkent. Airport pick-up is also available.'],
+      "Toshkentda avtomobil ijarasi — qulay, ishonchli va shaffof.":['Аренда авто в Ташкенте — удобно, надёжно и прозрачно.','Car rental in Tashkent — easy, reliable, and transparent.'], 'Navigatsiya':['Навигация','Navigation'], 'Avtomobillar':['Автомобили','Cars'], 'Biz bilan bog\'laning':['Свяжитесь с нами','Contact us'], 'Har kuni, 24/7':['Ежедневно, 24/7','Every day, 24/7'], 'Telegram orqali yozing':['Написать в Telegram','Message us on Telegram'], 'Telegram kanal':['Telegram-канал','Telegram channel'], 'Toshkent, O\'zbekiston':['Ташкент, Узбекистан','Tashkent, Uzbekistan'], 'Xaritada ko\'rish':['Открыть карту','View map'], 'Toshkentda siz uchun tayyorlangan.':['Создано для ваших поездок по Ташкенту.','Made for your trips around Tashkent.'],
+      'Saytda onlayn bron':['Онлайн-бронирование на сайте','Book online on the site'], 'So\'rov shu saytda saqlanadi va admin panelda ko\'rinadi.':['Заявка сохраняется на сайте и появляется в панели администратора.','Your request is saved on the site and appears in the admin panel.'], 'Sanalarni belgilang, narx avtomatik hisoblanadi.':['Выберите даты — стоимость посчитается автоматически.','Choose dates and the price is calculated automatically.'], 'Ijara talablari:':['Условия аренды:','Rental requirements:'], '20 yoshdan katta, haydovchilik guvohnomasi va pasport/ID. Zalog $100 · probeg limitsiz.':['Старше 20 лет, водительское удостоверение и паспорт/ID. Залог $100 · пробег без ограничений.','Over 20, driver’s license and passport/ID. $100 deposit · unlimited mileage.'],
+      "Qo'shimcha xizmatlar":['Дополнительные услуги','Add-on services'], 'Haydovchi bilan':['С водителем','With a driver'], 'Aeroportdan kutib olish':['Встреча в аэропорту','Airport pickup'], "Bolalar o'rindig'i":['Детское кресло','Child seat'], 'Ismingiz':['Ваше имя','Your name'], 'Ism Familiya':['Имя Фамилия','Full name'], 'Telefon raqamingiz':['Номер телефона','Phone number'], 'Uzoq muddat chegirmasi':['Скидка за длительную аренду','Long rental discount'], 'Jami summa':['Итого','Total'], 'Saytda bron qilish':['Забронировать на сайте','Book on the site'], 'Bron qabul qilindi':['Заявка принята','Request received'], 'Qayta yuborish':['Отправить повторно','Try again'], 'Bron yuborilmoqda...':['Отправляем заявку...','Submitting booking...'], 'Qo\'shimcha:':['Дополнительно:','Add-ons:'], 'Avtomobilni qanday band qilsam bo\'ladi?':['Как забронировать автомобиль?','How do I book a car?'],
+      'Katalogdan mashina va sanalarni tanlab, formani yuboring. Bron so\'rovingiz sayt orqali saqlanadi. Menejerimiz tasdiqlash uchun siz bilan bog\'lanadi.':['Выберите автомобиль и даты, затем отправьте форму. Заявка сохранится на сайте. Менеджер свяжется с вами для подтверждения.','Choose a car and dates, then submit the form. Your request is saved on the site. Our manager will contact you to confirm it.'],
+      'Bu toifada hozircha avtomobil topilmadi.':['В этой категории пока нет автомобилей.','No cars found in this category yet.'], 'USD · yakuniy shartlarni menejer tasdiqlaydi.':['USD · менеджер подтвердит окончательные условия.','USD · the manager confirms final terms.'], 'Barcha huquqlar himoyalangan.':['Все права защищены.','All rights reserved.'], 'Mijoz':['Клиент','Customer'], 'Holat':['Статус','Status'], 'Sana / kun':['Даты / дни','Dates / days'],
+      'Bron so‘rovingiz qabul qilindi.':['Ваша заявка принята.','Your booking request has been received.'], 'Menejerimiz siz bilan bog‘lanadi.':['Наш менеджер свяжется с вами.','Our manager will contact you.'], 'Telegram orqali menejer bilan bog‘lanish ↗':['Связаться с менеджером в Telegram ↗','Contact the manager on Telegram ↗'],
+      'Yil':['Год','Year'], 'Boshqaruv paneli':['Панель управления','Admin panel'], 'Ish maydoni':['Рабочая область','Workspace'], 'Avtopark va bron so\'rovlarini boshqaring.':['Управляйте автопарком и заявками.','Manage cars and booking requests.'],
+      'Avtomobillar':['Автомобили','Cars'], 'Saytda faol':['Активны на сайте','Active on site'], 'Bron so‘rovlari':['Заявки','Booking requests'], 'So\'nggi bron so\'rovlari':['Последние заявки','Recent bookings'], 'Barchasi':['Все','All'], 'Admin panel haqida':['Об админ-панели','About the admin panel'], 'Bronlar admin panelda boshqa qurilmalardan ham ko‘rinadi. Holatini shu paneldan yangilang.':['Заявки видны в панели с других устройств. Обновляйте их статус здесь.','Bookings appear in this panel on other devices. Update their status here.'],
+      'So‘rovingiz xavfsiz yuborilmoqda...':['Безопасно отправляем заявку...','Sending your request securely...'], 'Onlayn bron bazasi hali sozlanmagan.':['База онлайн-бронирования ещё не настроена.','Online booking storage is not configured yet.'], 'Ijara sanalarini tekshiring.':['Проверьте даты аренды.','Check the rental dates.'], 'Ijara muddati 1–180 kun bo‘lishi kerak.':['Срок аренды должен быть от 1 до 180 дней.','Rental period must be 1–180 days.'], 'Olib ketish sanasi bugun yoki undan keyin bo‘lishi kerak.':['Дата получения должна быть сегодня или позже.','Pick-up date must be today or later.'], 'Ism, telefon yoki avtomobil ma’lumotlarini tekshiring.':['Проверьте имя, телефон и данные автомобиля.','Check the name, phone, and car details.'], 'Bronni saqlashda xatolik yuz berdi.':['Не удалось сохранить заявку.','Could not save the booking.'], 'Bron saqlangani tasdiqlanmadi.':['Сохранение заявки не подтверждено.','Booking storage was not confirmed.'], 'Bron yuborilmadi. Keyinroq qayta urinib ko‘ring.':['Заявка не отправлена. Попробуйте позже.','Booking was not sent. Please try again later.'],
+      'Avtomobil qo\'shish':['Добавить автомобиль','Add a car'], 'Avtopark':['Автопарк','Car fleet'], 'Bron so\'rovlari':['Заявки','Bookings'], 'Ro\'yxatni tozalash':['Очистить список','Clear list'], 'Hozircha bron so\'rovlari yo\'q.':['Заявок пока нет.','No bookings yet.'], 'Yangi':['Новая','New'], 'Tasdiqlandi':['Подтверждена','Confirmed'], 'Yakunlandi':['Завершена','Completed'], 'Chiqish':['Выйти','Log out'],
+      'Umumiy':['Обзор','Overview'], 'Bronlar':['Бронирования','Bookings'], 'Yopiq bo‘lim':['Закрытый раздел','Private area'], 'Kirish uchun administrator parolini kiriting.':['Введите пароль администратора.','Enter the administrator password.'], 'Parol':['Пароль','Password'], 'Admin paroli':['Пароль администратора','Admin password'], 'Asosiy saytga qaytish':['Вернуться на сайт','Back to the website'], 'Onlayn bronlar bazadan keladi':['Онлайн-заявки из базы','Online bookings from database'], 'Ish maydoni':['Рабочая область','Workspace'], 'Avtopark va bron so\'rovlarini boshqaring.':['Управляйте автопарком и заявками.','Manage the fleet and booking requests.'], 'So\'nggi bron so\'rovlari':['Последние заявки','Recent requests'], 'Admin panel haqida':['Об админ-панели','About the admin panel'], 'Yangi e\'lon':['Новое объявление','New listing'], 'Model nomi':['Название модели','Model name'], 'Yili':['Год','Year'], 'Narxi / kun ($)':['Цена за день ($)','Price per day ($)'], 'Toifasi':['Категория','Category'], 'Rasm manzili':['Ссылка на фото','Image URL'], 'Avtomobilni saqlash':['Сохранить автомобиль','Save car'], 'Narx':['Цена','Price'], 'Holat':['Статус','Status'], 'Hozircha bron so\'rovlari yo\'q.':['Заявок пока нет.','No booking requests yet.'], 'Avtomobillar hali qo‘shilmagan.':['Автомобили ещё не добавлены.','No cars have been added yet.'], 'Bron so‘rovingiz admin panelga yuboriladi. Menejer siz bilan bog‘lanadi.':['Заявка появится в панели администратора. Менеджер свяжется с вами.','Your request will appear in the admin panel. The manager will contact you.'], 'Masalan: Kia K5':['Например: Kia K5','Example: Kia K5']
+    };
+    let currentLanguage='uz';
+    try{const savedLanguage=localStorage.getItem('rentcar-house-language');if(['uz','ru','en'].includes(savedLanguage))currentLanguage=savedLanguage;}catch{}
+    const originalTextNodes=new WeakMap(), originalAttributes=new WeakMap();
+    function translateText(source,language=currentLanguage){
+      if(language==='uz')return source;
+      const trimmed=source.trim(),entry=translations[trimmed];
+      if(entry)return source.replace(trimmed,entry[language==='ru'?0:1]);
+      let translated=trimmed;
+      if(language==='ru'||language==='en'){
+        const index=language==='ru'?0:1;
+        const tokenMap={'Avtomat':translations['Avtomat'][index],'Benzin':translations['Benzin'][index],'Gibrid':translations['Gibrid'][index],'SUV / Krossover':translations['SUV / Krossover'][index],"Qo'shimcha":translations["Qo'shimcha:"][index].replace(/:$/,''),'Haydovchi bilan':translations['Haydovchi bilan'][index],'Aeroportdan kutib olish':translations['Aeroportdan kutib olish'][index],"Bolalar o'rindig'i":translations["Bolalar o'rindig'i"][index],'o‘rinli':language==='ru'?'мест':'seats',"o'rin":language==='ru'?'мест':'seats'};
+        Object.keys(tokenMap).sort((a,b)=>b.length-a.length).forEach(token=>{translated=translated.replaceAll(token,tokenMap[token]);});
+        let match=translated.match(/^(\d+) yil$/);if(match)translated=`${match[1]} ${language==='ru'?'г.':'year'}`;
+        match=translated.match(/^(\d+) kun$/);if(match)translated=`${match[1]} ${language==='ru'?'дн.':'days'}`;
+        match=translated.match(/^(\d+) kunlik ijara$/);if(match)translated=language==='ru'?`Аренда на ${match[1]} дн.`:`${match[1]}-day rental`;
+        match=translated.match(/^(\d+) o'rin$/);if(match)translated=`${match[1]} ${language==='ru'?'мест':'seats'}`;
+        if(translated==='/ kun')translated=language==='ru'?'/ день':'/ day';
+        if(translated==='kuniga')translated=language==='ru'?'/ день':'/ day';
+        if(translated.startsWith('Qo\'shimcha:'))translated=translated.replace(/^Qo\'shimcha:/,language==='ru'?'Дополнительно:':'Add-ons:');
+        if(translated.includes('kun'))translated=translated.replace(/kun/g,language==='ru'?'день':'day');
+        const bookingMatch=trimmed.match(/^Bron so‘rovingiz qabul qilindi\. Raqam: (.+)\. Menejerimiz siz bilan bog‘lanadi\.$/);
+        if(bookingMatch)translated=language==='ru'?`Заявка принята. Номер: ${bookingMatch[1]}. Наш менеджер свяжется с вами.`:`Request received. Reference: ${bookingMatch[1]}. Our manager will contact you.`;
+      }
+      return source.replace(trimmed,translated);
+    }
+    function applyLanguage(language=currentLanguage){
+      currentLanguage=language;document.documentElement.lang=language;
+      document.title=language==='ru'?'RentCar House — аренда авто в Ташкенте':language==='en'?'RentCar House — car rental in Tashkent':'RentCar House — Toshkentda avtomobil ijarasi';
+      const pageDescription=$('meta[name="description"]');if(pageDescription)pageDescription.content=language==='ru'?'RentCar House — надежная аренда автомобилей в Ташкенте. Выберите автомобиль и забронируйте за несколько минут.':language==='en'?'RentCar House — reliable car rental in Tashkent. Choose a car and book in minutes.':'RentCar House — Toshkentda ishonchli avtomobil ijarasi. Avtomobilni tanlang va bir necha daqiqada band qiling.';
+      const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(node){return node.parentElement?.closest('script,style')?NodeFilter.FILTER_REJECT:node.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+      let node;while((node=walker.nextNode())){if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);node.nodeValue=translateText(originalTextNodes.get(node),language);}
+      $$('[placeholder],[aria-label],[title],[alt]').forEach(element=>['placeholder','aria-label','title','alt'].forEach(attribute=>{if(!element.hasAttribute(attribute))return;let originals=originalAttributes.get(element);if(!originals){originals={};originalAttributes.set(element,originals);}if(!(attribute in originals))originals[attribute]=element.getAttribute(attribute);element.setAttribute(attribute,translateText(originals[attribute],language));}));
+      $$('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===language)));
+      try{localStorage.setItem('rentcar-house-language',language);}catch{}
+    }
+    const dateISO = d => { const local = new Date(d.getTime() - d.getTimezoneOffset()*60000); return local.toISOString().slice(0,10); };
+    const plusDays = (date, days) => { const result = new Date(date+'T12:00:00'); result.setDate(result.getDate()+days); return dateISO(result); };
+    const today = dateISO(new Date());
+    function setDateDefaults(startValue=today, endValue=plusDays(today,1)) {
+      $('#quick-start').min=today; $('#quick-end').min=today;
+      $('#quick-start').value=startValue; $('#quick-end').value=endValue;
+      $('#modal-start').min=today; $('#modal-end').min=today;
+      $('#modal-start').value=startValue; $('#modal-end').value=endValue;
+      syncDateMinimums();
+    }
+    function syncDateMinimums() {
+      const quickStart=$('#quick-start').value || today; $('#quick-end').min=plusDays(quickStart,1);
+      if ($('#quick-end').value <= quickStart) $('#quick-end').value=plusDays(quickStart,1);
+      const modalStart=$('#modal-start').value || today; $('#modal-end').min=plusDays(modalStart,1);
+      if ($('#modal-end').value <= modalStart) $('#modal-end').value=plusDays(modalStart,1);
+      updatePrice();
+    }
+    function daysBetween(start,end) { const days=Math.ceil((new Date(end+'T12:00:00')-new Date(start+'T12:00:00'))/86400000); return Math.max(1,days || 1); }
+    function renderFilters() {
+      $('#filter-list').innerHTML=filters.map(filter=>`<button type="button" class="filter-btn ${filter===activeFilter?'active':''} flex shrink-0 items-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-xs font-semibold text-zinc-300 hover:border-amber-500/50 hover:text-white" data-filter="${filter}"><i data-lucide="${filterIcons[filter]}" class="h-3.5 w-3.5"></i><span>${filter}</span></button>`).join('');
+      $$('#filter-list button').forEach(button=>button.addEventListener('click',()=>{activeFilter=button.dataset.filter;renderFilters();renderCars();}));
+      if(window.lucide)lucide.createIcons();
+      applyLanguage(currentLanguage);
+    }
+    function renderCars() {
+      const visible=cars.filter(car=>car.active!==false&&(activeFilter==='Barchasi'||car.category===activeFilter));
+      $('#empty-results').classList.toggle('hidden',visible.length>0);
+      $('#car-grid').innerHTML=visible.map(car=>`<article class="car-card glass overflow-hidden rounded-2xl" data-name="${esc(car.name)}">
+        <div class="relative h-48 overflow-hidden bg-zinc-900"><img src="${esc(car.image)}" alt="${esc(car.name)}" loading="lazy" class="h-full w-full object-cover"/><div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/10"></div><span class="absolute left-3 top-3 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur">${esc(car.tag||'Ijara uchun')}</span><button type="button" class="favorite-car absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-white/30 bg-white/90 text-rose-600 shadow-sm backdrop-blur" data-favorite-id="${esc(car.id)}" aria-pressed="${favorites.has(car.id)}" aria-label="${favorites.has(car.id)?'Sevimlidan olib tashlash':'Sevimliga saqlash'}" title="${favorites.has(car.id)?'Sevimlidan olib tashlash':'Sevimliga saqlash'}"><i data-lucide="heart" class="h-4 w-4 ${favorites.has(car.id)?'fill-rose-600':''}"></i></button><span class="absolute bottom-3 left-3 rounded-md bg-black/45 px-2 py-1 text-[10px] font-semibold text-amber-300 backdrop-blur">${esc(car.category)}</span></div>
+        <div class="p-4"><div class="flex items-start justify-between gap-2"><div><h3 class="text-base font-bold">${esc(car.name)}</h3><p class="mt-1 text-xs text-zinc-500">${esc(car.year)} yil</p></div><div class="text-right"><b class="text-lg font-extrabold text-amber-400">$${esc(car.price)}</b><span class="block text-[10px] text-zinc-500">/ kun</span></div></div>
+          <div class="mt-4 grid grid-cols-3 gap-2 border-y border-white/[.08] py-3 text-[10px] text-zinc-400"><span class="flex items-center gap-1.5"><i data-lucide="settings-2" class="h-3.5 w-3.5 text-zinc-500"></i>${car.transmission}</span><span class="flex items-center gap-1.5"><i data-lucide="fuel" class="h-3.5 w-3.5 text-zinc-500"></i>${car.fuel}</span><span class="flex items-center gap-1.5"><i data-lucide="users-round" class="h-3.5 w-3.5 text-zinc-500"></i>${car.seats} o'rin</span></div>
+          <button class="book-car mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-white/10 px-4 py-3 text-xs font-bold transition hover:bg-amber-500 hover:text-white" data-car-id="${esc(car.id)}">Band qilish <i data-lucide="arrow-up-right" class="h-4 w-4"></i></button>
+        </div></article>`).join('');
+      $$('#car-grid .book-car').forEach(button=>button.addEventListener('click',()=>openBooking(cars.find(car=>car.id===button.dataset.carId))));
+      if(window.lucide) lucide.createIcons();
+      applyLanguage(currentLanguage);
+    }
+    function renderOrbit() {
+      const available=cars.filter(car=>car.active!==false);
+      if(!available.length){selectedCar=null;$('#orbit-choices').innerHTML='';$('#hero-car-image').removeAttribute('src');$('#hero-model-name').textContent='Avtomobillar tez orada';$('#hero-model-price').textContent='';$('#hero-model-year').textContent='';$('#hero-book-button').disabled=true;$('#hero-book-button').classList.add('opacity-50');return;}
+      $('#hero-book-button').disabled=false;$('#hero-book-button').classList.remove('opacity-50');
+      if(!selectedCar||!available.some(car=>car.id===selectedCar.id))selectedCar=available[0];
+      const selectedIndex=available.findIndex(car=>car.id===selectedCar.id);
+      $('#hero-model-name').textContent=selectedCar.name;$('#hero-model-year').textContent=selectedCar.year;$('#hero-model-price').textContent=money(selectedCar.price);
+      $('#hero-car-image').classList.add('changing');
+      const image=$('#hero-car-image');image.onload=()=>image.classList.remove('changing');image.src=selectedCar.image;image.alt=selectedCar.name;
+      $('#orbit-choices').innerHTML=available.map((car,index)=>{const angle=(-90+index*(360/available.length))*Math.PI/180,x=50+42*Math.cos(angle),y=50+42*Math.sin(angle);return `<button type="button" title="${esc(car.name)}" aria-label="${esc(car.name)} tanlash" class="orbit-choice ${car.id===selectedCar.id?'active':''}" data-orbit-id="${esc(car.id)}" style="left:${x}%;top:${y}%"><img src="${esc(car.image)}" alt=""/><span>${esc(car.name.split(' ').slice(-1)[0])}</span></button>`;}).join('');
+      $('#wheel-index').textContent=`${String(selectedIndex+1).padStart(2,'0')} — ${String(available.length).padStart(2,'0')}`;
+      $$('#orbit-choices [data-orbit-id]').forEach(button=>button.addEventListener('click',()=>{selectedCar=available.find(car=>car.id===button.dataset.orbitId);renderOrbit();}));
+      applyLanguage(currentLanguage);
+    }
+    function renderAdmin() {
+      $('#admin-stats').innerHTML=[['Avtomobillar',cars.length,'car-front'],['Saytda faol',cars.filter(car=>car.active!==false).length,'badge-check'],['Bron so‘rovlari',bookings.length,'clipboard-list']].map(([label,value,icon])=>`<div class="admin-stat"><div class="flex items-center justify-between"><span class="text-xs font-semibold text-zinc-500">${label}</span><i data-lucide="${icon}" class="h-4 w-4 text-rose-600"></i></div><b class="mt-3 block text-3xl font-extrabold">${value}</b></div>`).join('');
+      $('#admin-car-count').textContent=`${cars.length} ta avtomobil`;
+      $('#admin-car-rows').innerHTML=cars.map(car=>`<tr><td><div class="flex min-w-[190px] items-center gap-3"><img src="${esc(car.image)}" alt="" class="h-11 w-14 rounded-lg object-cover"/><div><b class="block">${esc(car.name)}</b><span class="text-[10px] text-zinc-500">${esc(car.year)} · ${esc(car.transmission||'Avtomat')}</span></div></div></td><td>${esc(car.category)}</td><td><label class="flex items-center gap-1 text-xs">$<input data-car-price="${esc(car.id)}" aria-label="${esc(car.name)} kunlik narxi" type="number" min="1" value="${esc(car.price)}" class="w-16 rounded-lg border border-black/10 px-2 py-1.5 outline-none focus:border-rose-500"/></label></td><td><button data-car-toggle="${esc(car.id)}" class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold ${car.active!==false?'bg-emerald-50 text-emerald-700':'bg-zinc-100 text-zinc-500'}"><i data-lucide="${car.active!==false?'eye':'eye-off'}" class="h-3 w-3"></i>${car.active!==false?'Faol':'Yashirin'}</button></td><td><button data-car-delete="${esc(car.id)}" class="grid h-8 w-8 place-items-center rounded-lg text-zinc-400 transition hover:bg-rose-50 hover:text-rose-600" aria-label="${esc(car.name)} ni o'chirish"><i data-lucide="trash-2" class="h-4 w-4"></i></button></td></tr>`).join('')||'<tr><td colspan="5" class="py-10 text-center text-sm text-zinc-500">Avtomobillar hali qo‘shilmagan.</td></tr>';
+      const recent=bookings.slice().reverse().slice(0,5);
+      $('#admin-recent').innerHTML=recent.length?recent.map(item=>`<div class="flex items-center justify-between gap-3 border-t border-black/[.06] py-3"><div class="min-w-0"><b class="block truncate text-xs">${esc(item.carName)}</b><span class="text-[10px] text-zinc-500">${esc(item.customerName)} · ${esc(item.start)}</span></div><b class="shrink-0 text-xs">${money(item.total)}</b></div>`).join(''):'<p class="py-6 text-center text-xs text-zinc-500">Hali bron kelmadi.</p>';
+      $('#admin-booking-rows').innerHTML=bookings.slice().reverse().map(item=>`<tr><td><div class="min-w-[140px]"><b class="block">${esc(item.customerName)}</b><a class="text-[11px] text-rose-600" href="tel:${esc(item.phone)}">${esc(item.phone)}</a></div></td><td>${esc(item.carName)}</td><td><span class="whitespace-nowrap">${esc(item.start)}</span><span class="block text-[10px] text-zinc-500">${esc(item.days)} kun</span></td><td class="font-bold">${money(item.total)}</td><td><select data-booking-status="${esc(item.id)}" class="rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[10px]"><option ${item.status==='Yangi'?'selected':''}>Yangi</option><option ${item.status==='Tasdiqlandi'?'selected':''}>Tasdiqlandi</option><option ${item.status==='Yakunlandi'?'selected':''}>Yakunlandi</option></select></td><td><button data-booking-delete="${esc(item.id)}" class="grid h-8 w-8 place-items-center rounded-lg text-zinc-400 hover:bg-rose-50 hover:text-rose-600" aria-label="Bronni o'chirish"><i data-lucide="trash-2" class="h-4 w-4"></i></button></td></tr>`).join('');
+      $('#admin-empty-bookings').classList.toggle('hidden',bookings.length>0);
+      if(window.lucide)lucide.createIcons();
+      applyLanguage(currentLanguage);
+    }
+    async function refreshAdminBookings() {
+      const response=await fetch('/api/admin-bookings',{cache:'no-store',credentials:'same-origin'});
+      if(!response.ok){let result={};try{result=await response.json();}catch{}throw new Error(result.error||'Bronlar bazasiga ulanib bo‘lmadi.');}
+      bookings=await response.json();
+    }
+    function showAdminTab(name) {
+      $$('.admin-page').forEach(page=>page.classList.toggle('hidden',page.id!==`admin-${name}`));
+      $$('.admin-nav').forEach(button=>button.classList.toggle('active',button.dataset.adminTab===name));
+    }
+    function showAdminLogin(message='') {
+      $('#admin-panel').classList.add('hidden');$('#admin-auth-screen').classList.remove('hidden');document.body.classList.add('overflow-hidden');
+      const error=$('#admin-auth-error');error.textContent=message;error.classList.toggle('hidden',!message);
+    }
+    async function openAdmin() {
+      if(!adminRoute)return;
+      try {
+        const response=await fetch('/api/admin-auth',{cache:'no-store',credentials:'same-origin'});
+        if(!response.ok){showAdminLogin(response.status===401?'Parol noto‘g‘ri yoki tizimga kirmagansiz.':'Admin himoyasi sozlanmagan. Vercel/Netlify muhit o‘zgaruvchilarini tekshiring.');return;}
+        $('#admin-auth-screen').classList.add('hidden');$('#admin-data-error').classList.add('hidden');
+        try{await refreshAdminBookings();}catch(error){$('#admin-data-error').textContent=error.message;$('#admin-data-error').classList.remove('hidden');}
+        renderAdmin();showAdminTab('overview');$('#admin-panel').classList.remove('hidden');document.body.classList.add('overflow-hidden');if(window.lucide)lucide.createIcons();
+        if(adminRefreshTimer)clearInterval(adminRefreshTimer);
+        adminRefreshTimer=setInterval(async()=>{if($('#admin-panel').classList.contains('hidden'))return;try{await refreshAdminBookings();renderAdmin();$('#admin-data-error').classList.add('hidden');}catch(error){if(error.message.includes('tizimga kiring')){clearInterval(adminRefreshTimer);adminRefreshTimer=null;showAdminLogin('Sessiya tugadi. Qayta kiring.');}else{$('#admin-data-error').textContent=error.message;$('#admin-data-error').classList.remove('hidden');}}},15000);
+      } catch { showAdminLogin('Admin serveriga ulanib bo‘lmadi.'); }
+    }
+    async function closeAdmin() {
+      if(adminRefreshTimer){clearInterval(adminRefreshTimer);adminRefreshTimer=null;}
+      try{await fetch('/api/admin-auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'}),credentials:'same-origin'});}catch{}
+      window.location.assign('/');
+    }
+    function openBooking(car) {
+      if(!car)return;
+      selectedCar=car; $('#modal-title').textContent=car.name; $('#modal-car-category').textContent=car.category; $('#modal-car-meta').textContent=`${car.year} · ${car.transmission} · ${car.fuel} · ${car.seats} o'rin`;
+      $('#modal-car-image').src=car.image; $('#modal-car-image').alt=car.name;
+      $('#modal-start').value=$('#quick-start').value || today; $('#modal-end').value=$('#quick-end').value || plusDays(today,1);
+      $$('.addon').forEach(input=>input.checked=false);$('#booking-status').className='hidden rounded-xl border px-3 py-3 text-xs leading-5';$('#booking-status').textContent='';$('#booking-contact-link').classList.add('hidden');$('#booking-submit-button').disabled=false;$('#booking-submit-button').innerHTML='<i data-lucide="calendar-check" class="h-4 w-4"></i> Saytda bron qilish';
+      $('#booking-modal').classList.remove('hidden'); $('#booking-modal').classList.add('flex'); document.body.classList.add('overflow-hidden'); syncDateMinimums(); if(window.lucide)lucide.createIcons(); $('#customer-name').focus();
+    }
+    function closeBooking() { $('#booking-modal').classList.add('hidden'); $('#booking-modal').classList.remove('flex'); document.body.classList.remove('overflow-hidden'); }
+    function updatePrice() {
+      if(!selectedCar) return;
+      const start=$('#modal-start').value || today, end=$('#modal-end').value || plusDays(today,1), days=daysBetween(start,end);
+      const discount=days>=7?.15:days>=3?.10:0, base=selectedCar.price*days, discountAmount=base*discount;
+      let addons=0, addonLines=[];
+      $$('.addon:checked').forEach(input=>{const value=Number(input.dataset.price)*(input.dataset.kind==='daily'?days:1);addons+=value;addonLines.push(`${input.parentElement.querySelector('span').textContent} ${money(value)}`);});
+      $('#rental-days').textContent=days; $('#subtotal-text').textContent=money(base);
+      $('#discount-row').classList.toggle('hidden',discount===0); $('#discount-row').classList.toggle('flex',discount>0);
+      $('#discount-label').textContent=`${discount*100}%`; $('#discount-text').textContent='−'+money(discountAmount);
+      $('#addons-text').textContent=addonLines.length?`Qo'shimcha: ${addonLines.join(' · ')}`:'';
+      $('#total-text').textContent=money(base-discountAmount+addons);
+      applyLanguage(currentLanguage);
+    }
+    $('#quick-start').addEventListener('change',syncDateMinimums); $('#quick-end').addEventListener('change',syncDateMinimums);
+    $('#quick-booking').addEventListener('submit',event=>{event.preventDefault();activeFilter=$('#quick-class').value==='all'?'Barchasi':$('#quick-class').value;renderFilters();renderCars();document.querySelector('#catalog').scrollIntoView({behavior:'smooth'});});
+    $('#modal-start').addEventListener('change',syncDateMinimums); $('#modal-end').addEventListener('change',updatePrice); $$('.addon').forEach(input=>input.addEventListener('change',updatePrice));
+    $('#modal-close').addEventListener('click',closeBooking); $('#booking-modal').addEventListener('click',event=>{if(event.target===$('#booking-modal'))closeBooking();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('#booking-modal').classList.contains('hidden'))closeBooking();});
+    $('#booking-form').addEventListener('submit',async event=>{
+      event.preventDefault(); if(!event.currentTarget.reportValidity()||!selectedCar)return;
+      const start=$('#modal-start').value,end=$('#modal-end').value,days=daysBetween(start,end);
+      const phone=$('#customer-phone').value.trim(),customerName=$('#customer-name').value.trim();
+      const addons=$$('.addon:checked').map(input=>input.id==='addon-driver'?'driver':input.id==='addon-airport'?'airport':'seat');
+      const status=$('#booking-status'),submit=$('#booking-submit-button');submit.disabled=true;submit.innerHTML='<i data-lucide="loader-circle" class="h-4 w-4 animate-spin"></i> Bron yuborilmoqda...';
+      status.className='rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-3 text-xs leading-5 text-zinc-700';status.textContent='So‘rovingiz xavfsiz yuborilmoqda...';
+      try{
+        const response=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({customerName,phone,carName:selectedCar.name,carYear:selectedCar.year,category:selectedCar.category,dailyPrice:selectedCar.price,start,end,addons})});
+        const result=await response.json().catch(()=>({}));
+        if(!response.ok)throw new Error(result.error||'Bron yuborilmadi. Keyinroq qayta urinib ko‘ring.');
+        status.className='rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-3 text-xs leading-5 text-emerald-800';
+        status.textContent=`Bron so‘rovingiz qabul qilindi. Raqam: ${result.id.slice(0,8).toUpperCase()}. Menejerimiz siz bilan bog‘lanadi.`;
+        $('#booking-contact-link').classList.remove('hidden');submit.innerHTML='<i data-lucide="check" class="h-4 w-4"></i> Bron qabul qilindi';
+      }catch(error){
+        status.className='rounded-xl border border-rose-200 bg-rose-50 px-3 py-3 text-xs leading-5 text-rose-800';status.textContent=error.message;submit.disabled=false;submit.innerHTML='<i data-lucide="calendar-check" class="h-4 w-4"></i> Qayta yuborish';
+      }
+      applyLanguage(currentLanguage);if(window.lucide)lucide.createIcons();
+    });
+    $('#hero-book-button').addEventListener('click',()=>openBooking(selectedCar));
+    $$('[data-language]').forEach(button=>button.addEventListener('click',()=>applyLanguage(button.dataset.language)));
+    $('#car-grid').addEventListener('click',event=>{const button=event.target.closest('[data-favorite-id]');if(!button)return;const id=button.dataset.favoriteId;if(favorites.has(id))favorites.delete(id);else favorites.add(id);saveFavorites();renderCars();});
+    $('#close-admin').addEventListener('click',closeAdmin);
+    $('#admin-login-form').addEventListener('submit',async event=>{
+      event.preventDefault();const submit=event.currentTarget.querySelector('button[type="submit"],button:not([type])');submit.disabled=true;
+      try{
+        const response=await fetch('/api/admin-auth',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action:'login',password:$('#admin-password').value})});
+        if(response.ok){$('#admin-password').value='';await openAdmin();}
+        else showAdminLogin(response.status===503?'Serverda ADMIN_PASSWORD va ADMIN_SESSION_SECRET sozlanmagan.':'Parol noto‘g‘ri. Qayta urinib ko‘ring.');
+      }catch{showAdminLogin('Admin serveriga ulanib bo‘lmadi.');}
+      finally{submit.disabled=false;}
+    });
+    $$('.admin-nav').forEach(button=>button.addEventListener('click',()=>showAdminTab(button.dataset.adminTab)));
+    $$('[data-go-tab]').forEach(button=>button.addEventListener('click',()=>showAdminTab(button.dataset.goTab)));
+    $('#admin-car-form').addEventListener('submit',event=>{
+      event.preventDefault();const data=new FormData(event.currentTarget);
+      const car={id:`car-${Date.now()}`,name:String(data.get('name')).trim(),year:Number(data.get('year')),category:String(data.get('category')),transmission:'Avtomat',fuel:'Benzin',seats:5,price:Number(data.get('price')),tag:'Yangi',image:String(data.get('image')).trim(),active:true};
+      if(!car.name||!car.price||!car.image)return;cars.push(car);saveCars();selectedCar=car;renderCars();renderOrbit();renderAdmin();event.currentTarget.reset();event.currentTarget.elements.year.value=new Date().getFullYear();
+    });
+    $('#admin-panel').addEventListener('click',async event=>{
+      const toggle=event.target.closest('[data-car-toggle]'),removeCar=event.target.closest('[data-car-delete]'),removeBooking=event.target.closest('[data-booking-delete]');
+      if(toggle){const car=cars.find(item=>item.id===toggle.dataset.carToggle);if(car){car.active=car.active===false;saveCars();renderCars();renderOrbit();renderAdmin();}}
+      if(removeCar){cars=cars.filter(item=>item.id!==removeCar.dataset.carDelete);saveCars();renderCars();renderOrbit();renderAdmin();}
+      if(removeBooking){try{const response=await fetch(`/api/admin-bookings?id=${encodeURIComponent(removeBooking.dataset.bookingDelete)}`,{method:'DELETE',credentials:'same-origin'});if(!response.ok)throw new Error('Bronni o‘chirib bo‘lmadi.');await refreshAdminBookings();renderAdmin();}catch(error){$('#admin-data-error').textContent=error.message;$('#admin-data-error').classList.remove('hidden');}}
+    });
+    $('#admin-panel').addEventListener('change',async event=>{
+      const priceInput=event.target.closest('[data-car-price]'),statusInput=event.target.closest('[data-booking-status]');
+      if(priceInput){const car=cars.find(item=>item.id===priceInput.dataset.carPrice),price=Number(priceInput.value);if(car&&price>0){car.price=price;saveCars();renderCars();renderOrbit();renderAdmin();}}
+      if(statusInput){try{const response=await fetch('/api/admin-bookings',{method:'PATCH',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({id:statusInput.dataset.bookingStatus,status:statusInput.value})});if(!response.ok)throw new Error('Bron holatini saqlab bo‘lmadi.');await refreshAdminBookings();renderAdmin();}catch(error){$('#admin-data-error').textContent=error.message;$('#admin-data-error').classList.remove('hidden');}}
+    });
+    $('#clear-bookings').addEventListener('click',async()=>{if(!bookings.length)return;try{const response=await fetch('/api/admin-bookings?clear=1',{method:'DELETE',credentials:'same-origin'});if(!response.ok)throw new Error('Bronlar ro‘yxatini tozalab bo‘lmadi.');await refreshAdminBookings();renderAdmin();}catch(error){$('#admin-data-error').textContent=error.message;$('#admin-data-error').classList.remove('hidden');}});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&adminRoute&&!$('#admin-panel').classList.contains('hidden'))closeAdmin();});
+    $('#menu-toggle').addEventListener('click',()=>{const open=$('#mobile-menu').classList.toggle('hidden')===false;$('#menu-toggle').setAttribute('aria-expanded',String(open));$('#menu-toggle').innerHTML=open?'<i data-lucide="x" class="h-5 w-5"></i>':'<i data-lucide="menu" class="h-5 w-5"></i>';lucide.createIcons();});
+    $$('#mobile-menu a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{$('#mobile-menu').classList.add('hidden');$('#menu-toggle').setAttribute('aria-expanded','false');$('#menu-toggle').innerHTML='<i data-lucide="menu" class="h-5 w-5"></i>';lucide.createIcons();}));
+    $$('.faq-trigger').forEach(button=>button.addEventListener('click',()=>{const item=button.closest('.faq-item'),open=item.classList.toggle('open');button.setAttribute('aria-expanded',String(open));}));
+    if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});$$('.reveal').forEach(el=>observer.observe(el));}else $$('.reveal').forEach(el=>el.classList.add('visible'));
+    $('#year').textContent=new Date().getFullYear(); setDateDefaults(); renderFilters(); renderCars(); renderOrbit();applyLanguage(currentLanguage);lucide.createIcons();if(adminRoute){showAdminLogin();openAdmin();}
+  </script>
+</body>
+</html>
