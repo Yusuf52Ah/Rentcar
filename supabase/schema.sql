@@ -44,14 +44,14 @@ create index if not exists cars_active_order_idx on public.cars (active, created
 
 insert into public.cars (id, name, year, category, transmission, fuel, seats, daily_price_usd, tag, image_url)
 values
-  ('seed-cobalt', 'Chevrolet Cobalt', 2024, 'Ekonom', 'Avtomat', 'Benzin', 5, 35, 'Eng ommabop', '/assets/chevrolet-cobalt-2019.jpg'),
-  ('seed-onix', 'Chevrolet Onix', 2024, 'Komfort', 'Avtomat', 'Benzin', 5, 42, 'Yangi', 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=85'),
-  ('seed-gentra', 'Chevrolet Gentra', 2023, 'Komfort', 'Avtomat', 'Benzin', 5, 38, 'Tejamkor', 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=900&q=85'),
-  ('seed-malibu', 'Chevrolet Malibu 2 Turbo', 2023, 'Biznes', 'Avtomat', 'Benzin', 5, 75, 'Biznes klass', 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=85'),
-  ('seed-k5', 'Kia K5', 2024, 'Biznes', 'Avtomat', 'Benzin', 5, 78, 'Zamonaviy', 'https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=900&q=85'),
-  ('seed-l7', 'Li Auto L7', 2024, 'SUV / Krossover', 'Avtomat', 'Gibrid', 5, 115, 'Premium SUV', 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85'),
-  ('seed-prado', 'Toyota Land Cruiser Prado', 2025, 'SUV / Krossover', 'Avtomat', 'Benzin', 7, 130, '7 o‘rinli', '/assets/toyota-prado-new.jpg'),
-  ('seed-bmw-m5', 'BMW M5', 2024, 'Premium', 'Avtomat', 'Benzin', 5, 180, 'Maxsus tanlov', 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=85')
+  ('sample-cobalt', 'Chevrolet Cobalt', 2023, 'Ekonom', 'Avtomat', 'Benzin', 5, 30, 'Namuna', 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=85'),
+  ('sample-elantra', 'Hyundai Elantra', 2023, 'Komfort', 'Avtomat', 'Benzin', 5, 38, 'Namuna', 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=900&q=85'),
+  ('sample-k5', 'Kia K5', 2024, 'Biznes', 'Avtomat', 'Benzin', 5, 55, 'Namuna', 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=85'),
+  ('sample-camry', 'Toyota Camry', 2024, 'Biznes', 'Avtomat', 'Benzin', 5, 75, 'Namuna', 'https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=900&q=85'),
+  ('sample-tucson', 'Hyundai Tucson', 2024, 'SUV / Krossover', 'Avtomat', 'Benzin', 5, 70, 'Namuna', 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85'),
+  ('sample-song-plus', 'BYD Song Plus', 2024, 'SUV / Krossover', 'Avtomat', 'Gibrid', 5, 85, 'Namuna', 'https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=900&q=85'),
+  ('sample-prado', 'Toyota Land Cruiser Prado', 2024, 'SUV / Krossover', 'Avtomat', 'Benzin', 7, 120, 'Namuna', 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=85'),
+  ('sample-bmw-5', 'BMW 5 Series', 2023, 'Premium', 'Avtomat', 'Benzin', 5, 150, 'Namuna', 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=85')
 on conflict (id) do nothing;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
